@@ -28,7 +28,10 @@ const TRANSLATIONS = {
     'hero.subtitle': 'We install, configure, fix, and maintain your business IT & security systems—so your team stays online without downtime.',
     'hero.ctaPrimary': 'Request a Quote',
     'hero.ctaSecondary': 'View Services',
-    'hero.photoBadge': 'Onsite KSA Engineering Team',
+    'hero.glassTitle': 'KSA INFRASTRUCTURE & SECURITY',
+    'hero.glassPill': 'ONSITE & AMC',
+    'hero.glassFooter': 'Riyadh • Jeddah • Dammam • Nationwide KSA',
+    'hero.scroll': 'SCROLL',
     'services.eyebrow': 'What We Do',
     'services.title': 'Four Core IT & Security Services',
     'services.subtitle': 'Clear, hands-on engineering for offices, warehouses, retail, and contractors across KSA.',
@@ -96,7 +99,10 @@ const TRANSLATIONS = {
     'hero.subtitle': 'نقوم بتركيب وبرمجة وإصلاح وصيانة أنظمة تقنية المعلومات والأمن لمنشأتكم — لتبقى أعمالكم متصلة دون انقطاع.',
     'hero.ctaPrimary': 'اطلب عرض سعر',
     'hero.ctaSecondary': 'استعرض الخدمات',
-    'hero.photoBadge': 'فريق هندسي ميداني في السعودية',
+    'hero.glassTitle': 'البنية التحتية والأمن • السعودية',
+    'hero.glassPill': 'ميداني وعقود AMC',
+    'hero.glassFooter': 'الرياض • جدة • الدمام • جميع مناطق المملكة',
+    'hero.scroll': 'تصفح',
     'services.eyebrow': 'ماذا نقدم',
     'services.title': 'أربع خدمات أساسية في الشبكات والأمن',
     'services.subtitle': 'تنفيذ عملي وواضح للشركات والمستودعات والمتاجر والمقاولين في جميع أنحاء المملكة.',
@@ -253,6 +259,15 @@ function setupContactConfig() {
 }
 
 function initInteractions() {
+  const header = document.querySelector('.site-header');
+  if (header) {
+    const syncHeader = () => {
+      header.classList.toggle('scrolled', window.scrollY > 10);
+    };
+    syncHeader();
+    window.addEventListener('scroll', syncHeader, { passive: true });
+  }
+
   const langToggle = document.getElementById('langToggle');
   if (langToggle) {
     langToggle.addEventListener('click', () => {

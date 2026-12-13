@@ -82,8 +82,48 @@
   </div>
 
   <main id="top">
-    <!-- Section 1: Crisp 5-Second Hero -->
+    <!-- Section 1: Crisp 5-Second Hero with Tilted Counter-Scrolling Photo Wall -->
     <section class="hero">
+      <!-- 3-Column Tilted Infinite-Scrolling Real Photo Mosaic Wall -->
+      <div class="hero-wall" aria-hidden="true">
+        <div class="wall-col">
+          <div class="wall-track">
+            <img src="images/cabling.jpg" alt="" loading="eager" decoding="async">
+            <img src="images/security.jpg" alt="" loading="eager" decoding="async">
+            <img src="images/riyadh.jpg" alt="" loading="eager" decoding="async">
+            <img src="images/networking.jpg" alt="" loading="eager" decoding="async">
+            <img src="images/cabling.jpg" alt="" loading="lazy" decoding="async">
+            <img src="images/security.jpg" alt="" loading="lazy" decoding="async">
+            <img src="images/riyadh.jpg" alt="" loading="lazy" decoding="async">
+            <img src="images/networking.jpg" alt="" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="wall-col">
+          <div class="wall-track">
+            <img src="images/engineer.jpg" alt="" loading="eager" decoding="async">
+            <img src="images/hero.jpg" alt="" loading="eager" decoding="async">
+            <img src="images/optical.jpg" alt="" loading="eager" decoding="async">
+            <img src="images/cabling.jpg" alt="" loading="eager" decoding="async">
+            <img src="images/engineer.jpg" alt="" loading="lazy" decoding="async">
+            <img src="images/hero.jpg" alt="" loading="lazy" decoding="async">
+            <img src="images/optical.jpg" alt="" loading="lazy" decoding="async">
+            <img src="images/cabling.jpg" alt="" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="wall-col">
+          <div class="wall-track">
+            <img src="images/networking.jpg" alt="" loading="eager" decoding="async">
+            <img src="images/riyadh.jpg" alt="" loading="eager" decoding="async">
+            <img src="images/security.jpg" alt="" loading="eager" decoding="async">
+            <img src="images/hero.jpg" alt="" loading="eager" decoding="async">
+            <img src="images/networking.jpg" alt="" loading="lazy" decoding="async">
+            <img src="images/riyadh.jpg" alt="" loading="lazy" decoding="async">
+            <img src="images/security.jpg" alt="" loading="lazy" decoding="async">
+            <img src="images/hero.jpg" alt="" loading="lazy" decoding="async">
+          </div>
+        </div>
+      </div>
+
       <div class="container hero-grid">
         <div>
           <span class="eyebrow" data-i18n="hero.eyebrow">Saudi Arabia • Onsite &amp; Remote IT Support</span>
@@ -97,11 +137,59 @@
           </div>
         </div>
 
-        <div class="hero-photo-frame">
-          <img src="images/engineer.jpg" alt="Al Urduman field engineer testing rack infrastructure in Saudi Arabia" loading="eager" decoding="async">
-          <span class="hero-photo-badge" data-i18n="hero.photoBadge">Onsite KSA Engineering Team</span>
-        </div>
+        <!-- Frosted Glass Foreground Card Floating Over Moving Photo Wall -->
+        <aside class="hero-glass-card" aria-label="Al Urduman KSA Service Stack">
+          <div class="glass-header">
+            <div class="glass-brand">
+              <span class="glass-dot" aria-hidden="true"></span>
+              <span class="glass-label" data-i18n="hero.glassTitle">KSA INFRASTRUCTURE &amp; SECURITY</span>
+            </div>
+            <span class="glass-pill" data-i18n="hero.glassPill">ONSITE &amp; AMC</span>
+          </div>
+
+          <div class="glass-rows">
+            <div class="glass-row">
+              <div class="glass-row-top">
+                <span class="glass-row-name" data-i18n="s1.title">Structured Cabling &amp; Fiber</span>
+                <span class="glass-row-meta">Fluke DSX • OTDR</span>
+              </div>
+              <div class="glass-bar"><span class="glass-bar-fill" style="--fill: 92%; --delay: 0.1s;"></span></div>
+            </div>
+
+            <div class="glass-row">
+              <div class="glass-row-top">
+                <span class="glass-row-name" data-i18n="s2.title">Networking, Wi-Fi &amp; Firewalls</span>
+                <span class="glass-row-meta">Cisco • Aruba • Fortinet</span>
+              </div>
+              <div class="glass-bar"><span class="glass-bar-fill" style="--fill: 88%; --delay: 0.25s;"></span></div>
+            </div>
+
+            <div class="glass-row">
+              <div class="glass-row-top">
+                <span class="glass-row-name" data-i18n="s3.title">CCTV &amp; Access Control</span>
+                <span class="glass-row-meta">Axis • Hikvision • Milestone</span>
+              </div>
+              <div class="glass-bar"><span class="glass-bar-fill" style="--fill: 84%; --delay: 0.4s;"></span></div>
+            </div>
+
+            <div class="glass-row">
+              <div class="glass-row-top">
+                <span class="glass-row-name" data-i18n="s4.title">Servers, Backup &amp; IT AMC</span>
+                <span class="glass-row-meta">Dell • VMware • Veeam</span>
+              </div>
+              <div class="glass-bar"><span class="glass-bar-fill" style="--fill: 95%; --delay: 0.55s;"></span></div>
+            </div>
+          </div>
+
+          <div class="glass-footer">
+            <span data-i18n="hero.glassFooter">Riyadh • Jeddah • Dammam • Nationwide KSA</span>
+          </div>
+        </aside>
       </div>
+
+      <a href="#services" class="scroll-cue" aria-label="Scroll to Services">
+        <span data-i18n="hero.scroll">SCROLL</span>
+      </a>
     </section>
 
     <!-- Section 2: What We Do (4 Simple Visual Cards) -->

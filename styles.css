@@ -42,7 +42,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-height) + 16px);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
@@ -53,7 +53,7 @@ body {
   color: var(--ink-900);
   background-color: var(--white);
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 [dir="rtl"] body {
@@ -227,10 +227,19 @@ textarea {
   top: 0;
   z-index: 100;
   height: var(--header-height);
-  background-color: rgba(7, 17, 31, 0.94);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: rgba(6, 13, 26, 0.32);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   color: var(--white);
+  transition: background-color 0.25s ease, border-color 0.25s ease, backdrop-filter 0.25s ease;
+}
+
+.site-header.scrolled {
+  background-color: rgba(6, 13, 26, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom-color: rgba(255, 255, 255, 0.1);
 }
 
 .nav-inner {
@@ -374,24 +383,126 @@ textarea {
 }
 
 /* ==========================================================================
-   Section 1: Crisp Hero
+   Section 1: Crisp Hero + Tilted Counter-Scrolling Photo Wall & Frosted Glass
    ========================================================================== */
 .hero {
   position: relative;
-  padding-block: 76px;
-  background-color: var(--navy-950);
+  overflow: hidden;
+  margin-top: calc(var(--header-height) * -1);
+  padding-top: calc(var(--header-height) + 64px);
+  padding-bottom: 84px;
+  min-height: clamp(600px, 90svh, 860px);
+  display: grid;
+  align-items: center;
   color: var(--white);
+  background:
+    radial-gradient(58% 68% at 15% 28%, rgba(14, 165, 160, 0.2), transparent 60%),
+    radial-gradient(50% 60% at 85% 82%, rgba(37, 99, 235, 0.24), transparent 65%),
+    #060D1A;
+}
+
+/* Faint 48px technical blueprint grid */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
   background-image:
-    linear-gradient(120deg, rgba(7, 17, 31, 0.94) 0%, rgba(11, 26, 46, 0.86) 55%, rgba(7, 17, 31, 0.92) 100%),
-    url("images/hero.jpg");
-  background-size: cover;
-  background-position: center;
+    linear-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 48px 48px;
+  opacity: 0.14;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 58%);
+  mask-image: linear-gradient(90deg, transparent, #000 58%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+[dir="rtl"] .hero::before {
+  -webkit-mask-image: linear-gradient(270deg, transparent, #000 58%);
+  mask-image: linear-gradient(270deg, transparent, #000 58%);
+}
+
+/* Smooth bottom fade */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 140px;
+  background: linear-gradient(transparent, #060D1A);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Tilted, masked, 3-column infinite counter-scrolling photo wall */
+.hero-wall {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  inset-inline-end: 0;
+  width: 58%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  padding-inline: 14px;
+  overflow: hidden;
+  z-index: 0;
+  transform: rotate(-4deg) scale(1.12);
+  transform-origin: center;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 36%);
+  mask-image: linear-gradient(90deg, transparent, #000 36%);
+  opacity: 0.52;
+  pointer-events: none;
+}
+
+[dir="rtl"] .hero-wall {
+  transform: rotate(4deg) scale(1.12);
+  -webkit-mask-image: linear-gradient(270deg, transparent, #000 36%);
+  mask-image: linear-gradient(270deg, transparent, #000 36%);
+}
+
+.wall-col {
+  overflow: hidden;
+}
+
+.wall-track {
+  display: grid;
+  gap: 14px;
+  will-change: transform;
+  animation: wall-up 58s linear infinite;
+}
+
+.wall-col:nth-child(2) .wall-track {
+  animation-direction: reverse;
+  animation-duration: 72s;
+}
+
+.wall-col:nth-child(3) .wall-track {
+  animation-duration: 64s;
+}
+
+.wall-track img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 14px;
+  filter: saturate(0.84) contrast(1.06);
+}
+
+@keyframes wall-up {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
 }
 
 .hero-grid {
+  position: relative;
+  z-index: 2;
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 44px;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  gap: clamp(2rem, 4.5vw, 4rem);
   align-items: center;
 }
 
@@ -411,9 +522,9 @@ textarea {
 
 .hero-subtitle {
   margin: 0 0 28px;
-  font-size: 1.1rem;
+  font-size: 1.08rem;
   color: #CBD5E1;
-  max-width: 560px;
+  max-width: 540px;
 }
 
 .hero-ctas {
@@ -422,43 +533,186 @@ textarea {
   gap: 14px;
 }
 
-.hero-photo-frame {
-  position: relative;
-  height: 360px;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: var(--shadow-lg);
+/* Frosted Glass Card Floating Over Moving Photo Wall */
+.hero-glass-card {
+  background: rgba(10, 20, 38, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 18px;
+  padding: 26px;
+  backdrop-filter: blur(18px) saturate(1.25);
+  -webkit-backdrop-filter: blur(18px) saturate(1.25);
+  box-shadow: 0 38px 80px -26px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
-.hero-photo-frame::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(7, 17, 31, 0.05) 50%, rgba(7, 17, 31, 0.72) 100%);
-  pointer-events: none;
+.glass-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 16px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.hero-photo-frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 42%;
+.glass-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
 }
 
-.hero-photo-badge {
-  position: absolute;
-  inset-block-end: 16px;
-  inset-inline-start: 16px;
-  z-index: 2;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background-color: rgba(7, 17, 31, 0.82);
-  border: 1px solid rgba(94, 234, 212, 0.35);
-  color: #5EEAD4;
-  font-size: 0.8rem;
+.glass-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: #2DD4BF;
+  box-shadow: 0 0 12px rgba(45, 212, 191, 0.8);
+  flex-shrink: 0;
+}
+
+.glass-label {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.76rem;
   font-weight: 700;
-  backdrop-filter: blur(8px);
+  letter-spacing: 0.06em;
+  color: #E2E8F0;
+}
+
+[dir="rtl"] .glass-label {
+  font-family: var(--font-arabic);
+  letter-spacing: 0;
+  font-size: 0.84rem;
+}
+
+.glass-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: rgba(14, 165, 160, 0.18);
+  border: 1px solid rgba(94, 234, 212, 0.32);
+  color: #5EEAD4;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+[dir="rtl"] .glass-pill {
+  font-family: var(--font-arabic);
+}
+
+.glass-rows {
+  display: grid;
+  gap: 16px;
+}
+
+.glass-row-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 7px;
+  flex-wrap: wrap;
+}
+
+.glass-row-name {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.glass-row-meta {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.74rem;
+  color: #94A3B8;
+}
+
+.glass-bar {
+  height: 7px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.glass-bar-fill {
+  display: block;
+  height: 100%;
+  width: var(--fill, 85%);
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0EA5A0 0%, #38BDF8 100%);
+  transform-origin: left center;
+  animation: bar-grow 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s) both;
+}
+
+[dir="rtl"] .glass-bar-fill {
+  background: linear-gradient(270deg, #0EA5A0 0%, #38BDF8 100%);
+  transform-origin: right center;
+}
+
+@keyframes bar-grow {
+  from {
+    transform: scaleX(0);
+    opacity: 0.3;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+.glass-footer {
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #94A3B8;
+  text-align: center;
+}
+
+/* Subtle Animated Scroll Cue */
+.scroll-cue {
+  position: absolute;
+  inset-block-end: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: #94A3B8;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+[dir="rtl"] .scroll-cue {
+  font-family: var(--font-arabic);
+  letter-spacing: 0;
+}
+
+.scroll-cue::after {
+  content: "";
+  width: 1px;
+  height: 28px;
+  background: linear-gradient(180deg, #5EEAD4, transparent);
+  transform-origin: top center;
+  animation: scroll-line 2s ease-in-out infinite;
+}
+
+@keyframes scroll-line {
+  0% {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+  45% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 0;
+  }
 }
 
 /* ==========================================================================
@@ -860,6 +1114,15 @@ textarea.form-control {
     grid-template-columns: 1fr;
   }
 
+  .hero-wall,
+  [dir="rtl"] .hero-wall {
+    width: 100%;
+    opacity: 0.22;
+    transform: rotate(-4deg) scale(1.24);
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
   .nav-links,
   .nav-cta-desktop {
     display: none;
@@ -876,7 +1139,13 @@ textarea.form-control {
   }
 
   .hero {
-    padding-block: 52px;
+    min-height: auto;
+    padding-top: calc(var(--header-height) + 40px);
+    padding-bottom: 56px;
+  }
+
+  .scroll-cue {
+    display: none;
   }
 
   .services-grid,
@@ -884,9 +1153,16 @@ textarea.form-control {
     grid-template-columns: 1fr;
   }
 
-  .hero-photo-frame,
   .who-photo {
     height: 260px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wall-track,
+  .glass-bar-fill,
+  .scroll-cue::after {
+    animation: none !important;
   }
 }
 
@@ -939,7 +1215,8 @@ textarea.form-control {
   }
 
   .contact-form-card,
-  .service-body {
+  .service-body,
+  .hero-glass-card {
     padding: 20px;
   }
 }
