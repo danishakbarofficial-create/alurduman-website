@@ -1,0 +1,376 @@
+/* ==========================================================================
+   Al Urduman — Clean Bilingual Config & Interactive Logic
+   ========================================================================== */
+
+/**
+ * CONTACT_CONFIG:
+ * Add your KSA phone / WhatsApp number here anytime (e.g., '+966 5X XXX XXXX'
+ * and '9665XXXXXXXX'). When empty, only email & quote form are displayed.
+ */
+const CONTACT_CONFIG = {
+  email: 'info@alurduman.com',
+  phone: '',
+  whatsapp: ''
+};
+
+const TRANSLATIONS = {
+  en: {
+    pageTitle: 'Al Urduman | IT Networking, Cabling, CCTV & Maintenance in Saudi Arabia',
+    'brand.name': 'Al Urduman',
+    'brand.tag': 'IT & Security Services • KSA',
+    'nav.services': 'Services',
+    'nav.brands': 'Brands',
+    'nav.who': 'Who We Help',
+    'nav.contact': 'Contact',
+    'nav.cta': 'Request a Quote',
+    'hero.eyebrow': 'Saudi Arabia • Onsite & Remote IT Support',
+    'hero.title': 'IT Networking, Cabling, CCTV & Maintenance Across Saudi Arabia',
+    'hero.subtitle': 'We install, configure, fix, and maintain your business IT & security systems—so your team stays online without downtime.',
+    'hero.ctaPrimary': 'Request a Quote',
+    'hero.ctaSecondary': 'View Services',
+    'hero.photoBadge': 'Onsite KSA Engineering Team',
+    'services.eyebrow': 'What We Do',
+    'services.title': 'Four Core IT & Security Services',
+    'services.subtitle': 'Clear, hands-on engineering for offices, warehouses, retail, and contractors across KSA.',
+    's1.title': 'Structured Cabling & Fiber',
+    's1.desc': 'Cat6A & fiber installation, splicing, patch-panel cleanup, and Fluke/OTDR certification for offices and warehouses.',
+    's2.title': 'Networking, Wi-Fi & Firewalls',
+    's2.desc': 'Enterprise switches, fast office Wi-Fi, and secure firewall setup, troubleshooting, and security audits.',
+    's3.title': 'CCTV & Access Control',
+    's3.desc': 'MOI-compliant cameras, VMS recording, biometric door access systems, and ongoing camera maintenance.',
+    's4.title': 'Servers, Backup & IT AMC',
+    's4.desc': 'Server setup, VMware/Proxmox virtualization, Veeam backups, and Annual Maintenance Contracts (AMC).',
+    'brands.eyebrow': 'Brands We Work On',
+    'brands.title': 'Already Using These Platforms?',
+    'brands.subtitle': 'Already using these brands? We install, fix, upgrade & maintain them.',
+    'who.eyebrow': 'Who We Help',
+    'who.title': 'Built for Companies, Contractors & IT Resellers',
+    'who.w1Title': 'Offices & Companies',
+    'who.w1Desc': 'New office IT setup, network/CCTV issue fixing, and SLA-backed Annual Maintenance Contracts (AMC).',
+    'who.w2Title': 'MEP & Fit-Out Contractors',
+    'who.w2Desc': 'Structured cabling, Fluke/OTDR testing, and CCTV/Access Control subcontracting ready for consultant handover.',
+    'who.w3Title': 'IT Resellers',
+    'who.w3Desc': 'White-label onsite installation, device configuration, and technical support under your brand.',
+    'contact.eyebrow': 'Contact Us',
+    'contact.title': 'Need IT Installation, Fixes or AMC in KSA?',
+    'contact.subtitle': 'Tell us what you need or email us directly—our engineers will respond promptly.',
+    'contact.coverageLabel': 'Coverage',
+    'contact.coverageValue': 'Kingdom of Saudi Arabia',
+    'contact.coverageDesc': 'Riyadh • Jeddah • Dammam & Nationwide Onsite/Remote Delivery',
+    'contact.emailLabel': 'Email',
+    'contact.sendEmail': 'Send Email',
+    'contact.copyEmail': 'Copy Email',
+    'contact.hours': 'Sun – Thu | 9:00 AM – 6:00 PM AST',
+    'contact.phoneLabel': 'Direct Phone / WhatsApp',
+    'contact.callNow': 'Call',
+    'contact.waButton': 'WhatsApp',
+    'form.nameLabel': 'Your Name *',
+    'form.namePlaceholder': 'e.g., Eng. Ahmed Al-Harbi',
+    'form.companyLabel': 'Company *',
+    'form.companyPlaceholder': 'Company name',
+    'form.emailLabel': 'Work Email *',
+    'form.emailPlaceholder': 'name@company.com',
+    'form.detailsLabel': 'How Can We Help? *',
+    'form.detailsPlaceholder': 'Briefly share your city, what you need (Cabling, Wi-Fi, Fortinet, CCTV, Veeam, AMC), or current brands...',
+    'form.hint': 'Opens an email to info@alurduman.com',
+    'form.submit': 'Send Request',
+    'footer.ksa': 'Kingdom of Saudi Arabia',
+    'footer.copy': '© 2026 Al Urduman',
+    toastCopiedEmail: 'Email copied: info@alurduman.com',
+    toastCopiedSummary: 'Request summary copied to clipboard.',
+    formErrorRequired: 'Please complete all required fields with a valid email address.',
+    formSuccessMsg: 'Your email client has been opened with a pre-filled request to info@alurduman.com. You can also copy the summary below.',
+    copySummaryBtn: 'Copy Request Summary'
+  },
+  ar: {
+    pageTitle: 'الأردمان | تمديد الشبكات، الواي فاي، كاميرات المراقبة وعقود الصيانة في السعودية',
+    'brand.name': 'الأردمان',
+    'brand.tag': 'خدمات الشبكات والأنظمة الأمنية • السعودية',
+    'nav.services': 'الخدمات',
+    'nav.brands': 'العلامات التجارية',
+    'nav.who': 'لمن نقدم خدماتنا',
+    'nav.contact': 'تواصل معنا',
+    'nav.cta': 'اطلب عرض سعر',
+    'hero.eyebrow': 'المملكة العربية السعودية • دعم فني ميداني وعن بُعد',
+    'hero.title': 'تمديد الشبكات، الواي فاي، كاميرات المراقبة وعقود الصيانة في السعودية',
+    'hero.subtitle': 'نقوم بتركيب وبرمجة وإصلاح وصيانة أنظمة تقنية المعلومات والأمن لمنشأتكم — لتبقى أعمالكم متصلة دون انقطاع.',
+    'hero.ctaPrimary': 'اطلب عرض سعر',
+    'hero.ctaSecondary': 'استعرض الخدمات',
+    'hero.photoBadge': 'فريق هندسي ميداني في السعودية',
+    'services.eyebrow': 'ماذا نقدم',
+    'services.title': 'أربع خدمات أساسية في الشبكات والأمن',
+    'services.subtitle': 'تنفيذ عملي وواضح للشركات والمستودعات والمتاجر والمقاولين في جميع أنحاء المملكة.',
+    's1.title': 'تمديد الشبكات والألياف البصرية',
+    's1.desc': 'تمديد كابلات Cat6A والألياف البصرية، اللحام، تنظيم الباتش بانل، وفحص الاعتماد عبر Fluke و OTDR.',
+    's2.title': 'الشبكات والواي فاي وجدران الحماية',
+    's2.desc': 'برمجة السويتشات، توفير تغطية واي فاي سريعة، وتجهيز وإصلاح جدران الحماية والتدقيق الأمني.',
+    's3.title': 'كاميرات المراقبة والتحكم بالدخول',
+    's3.desc': 'تركيب كاميرات متوافقة مع MOI، أنظمة التسجيل VMS، أجهزة البصمة، وعقود صيانة الكاميرات.',
+    's4.title': 'الخوادم والنسخ الاحتياطي وعقود AMC',
+    's4.desc': 'تجهيز الخوادم، أنظمة VMware/Proxmox، النسخ الاحتياطي Veeam، وعقود الصيانة السنوية (AMC).',
+    'brands.eyebrow': 'الأنظمة التي نعمل عليها',
+    'brands.title': 'هل تستخدمون هذه العلامات التجارية بالفعل؟',
+    'brands.subtitle': 'نحن نقوم بتركيبها، إصلاح أعطالها، ترقيتها، وصيانتها بشكل كامل.',
+    'who.eyebrow': 'لمن نقدم خدماتنا',
+    'who.title': 'خدمات مصممة للشركات والمقاولين وموردي الأجهزة',
+    'who.w1Title': 'المكاتب والشركات',
+    'who.w1Desc': 'تجهيز تقنية المعلومات للمكاتب الجديدة، إصلاح أعطال الشبكة والكاميرات، وعقود الصيانة السنوية (AMC).',
+    'who.w2Title': 'مقاولو الـ MEP والتجهيز الداخلي',
+    'who.w2Desc': 'تنفيذ الكابلات، فحص Fluke و OTDR، وتركيب الكاميرات والتحكم بالدخول بشكل جاهز لتسليم الاستشاري.',
+    'who.w3Title': 'موردو تقنية المعلومات',
+    'who.w3Desc': 'خدمات تركيب وبرمجة ميدانية ودعم فني باسمكم التجاري (White-Label).',
+    'contact.eyebrow': 'تواصل معنا',
+    'contact.title': 'هل تحتاجون تركيب شبكات أو إصلاحات أو عقد صيانة في السعودية؟',
+    'contact.subtitle': 'أخبرونا بما تحتاجونه أو راسلونا مباشرة — سيتواصل معكم مهندسونا فوراً.',
+    'contact.coverageLabel': 'نطاق التغطية',
+    'contact.coverageValue': 'المملكة العربية السعودية',
+    'contact.coverageDesc': 'الرياض • جدة • الدمام وكافة مناطق المملكة ميدانياً وعن بُعد',
+    'contact.emailLabel': 'البريد الإلكتروني',
+    'contact.sendEmail': 'إرسال بريد إلكتروني',
+    'contact.copyEmail': 'نسخ البريد',
+    'contact.hours': 'الأحد – الخميس | 9:00 صباحاً – 6:00 مساءً',
+    'contact.phoneLabel': 'الهاتف / الواتساب المباشر',
+    'contact.callNow': 'اتصال',
+    'contact.waButton': 'واتساب',
+    'form.nameLabel': 'الاسم *',
+    'form.namePlaceholder': 'مثال: م. أحمد الحربي',
+    'form.companyLabel': 'الشركة *',
+    'form.companyPlaceholder': 'اسم المنشأة',
+    'form.emailLabel': 'البريد الإلكتروني للعمل *',
+    'form.emailPlaceholder': 'name@company.com',
+    'form.detailsLabel': 'كيف يمكننا مساعدتكم؟ *',
+    'form.detailsPlaceholder': 'اذكر المدينة، الخدمة المطلوبة (تمديد شبكات، واي فاي، Fortinet، كاميرات، Veeam، عقد صيانة)، أو الأنظمة الحالية...',
+    'form.hint': 'يفتح رسالة جاهزة إلى info@alurduman.com',
+    'form.submit': 'إرسال الطلب',
+    'footer.ksa': 'المملكة العربية السعودية',
+    'footer.copy': '© 2026 الأردمان (Al Urduman)',
+    toastCopiedEmail: 'تم نسخ البريد: info@alurduman.com',
+    toastCopiedSummary: 'تم نسخ ملخص الطلب بنجاح.',
+    formErrorRequired: 'يرجى تعبئة جميع الحقول المطلوبة وإدخال بريد إلكتروني صحيح.',
+    formSuccessMsg: 'تم فتح تطبيق البريد لديك مع تجهيز الطلب إلى info@alurduman.com. ويمكنك أيضاً نسخ الملخص أدناه.',
+    copySummaryBtn: 'نسخ ملخص الطلب'
+  }
+};
+
+let currentLang = 'en';
+let lastInquirySummary = '';
+
+function t(key) {
+  return (TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang][key]) || TRANSLATIONS.en[key] || key;
+}
+
+function showToast(message) {
+  const toastEl = document.getElementById('toast');
+  if (!toastEl) return;
+  toastEl.textContent = message;
+  toastEl.classList.add('show');
+  window.clearTimeout(showToast._timer);
+  showToast._timer = window.setTimeout(() => {
+    toastEl.classList.remove('show');
+  }, 3000);
+}
+
+function applyLanguage(lang) {
+  currentLang = lang === 'ar' ? 'ar' : 'en';
+  document.documentElement.lang = currentLang;
+  document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+  document.title = t('pageTitle');
+
+  const toggleLabel = document.getElementById('langToggleLabel');
+  if (toggleLabel) {
+    toggleLabel.textContent = currentLang === 'ar' ? 'English' : 'العربية';
+  }
+
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    const key = el.getAttribute('data-i18n');
+    const val = t(key);
+    if (val) {
+      el.textContent = val;
+    }
+  });
+
+  document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+    const key = el.getAttribute('data-i18n-placeholder');
+    const val = t(key);
+    if (val) {
+      el.setAttribute('placeholder', val);
+    }
+  });
+
+  try {
+    localStorage.setItem('alurduman_lang', currentLang);
+  } catch (e) {
+    // Ignore restricted storage contexts
+  }
+}
+
+function setupContactConfig() {
+  const emailDisplay = document.getElementById('emailDisplay');
+  if (emailDisplay && CONTACT_CONFIG.email) {
+    emailDisplay.textContent = CONTACT_CONFIG.email;
+  }
+
+  const phoneCard = document.getElementById('phoneContactCard');
+  const phoneDisplay = document.getElementById('phoneDisplay');
+  const phoneActions = document.getElementById('phoneActions');
+  const floatingWa = document.getElementById('floatingWa');
+
+  const hasPhone = Boolean(CONTACT_CONFIG.phone && CONTACT_CONFIG.phone.trim());
+  const hasWa = Boolean(CONTACT_CONFIG.whatsapp && CONTACT_CONFIG.whatsapp.trim());
+
+  if ((hasPhone || hasWa) && phoneCard && phoneDisplay && phoneActions) {
+    phoneCard.style.display = 'block';
+    phoneDisplay.textContent = hasPhone ? CONTACT_CONFIG.phone.trim() : '+' + CONTACT_CONFIG.whatsapp.replace(/\D/g, '');
+    phoneActions.innerHTML = '';
+
+    if (hasPhone) {
+      const callLink = document.createElement('a');
+      callLink.className = 'btn btn-outline btn-sm';
+      callLink.href = 'tel:' + CONTACT_CONFIG.phone.replace(/\s+/g, '');
+      callLink.setAttribute('data-i18n', 'contact.callNow');
+      callLink.textContent = t('contact.callNow');
+      phoneActions.appendChild(callLink);
+    }
+
+    if (hasWa) {
+      const cleanWa = CONTACT_CONFIG.whatsapp.replace(/\D/g, '');
+      const waHref = 'https://wa.me/' + cleanWa;
+      const waLink = document.createElement('a');
+      waLink.className = 'btn btn-primary btn-sm';
+      waLink.href = waHref;
+      waLink.target = '_blank';
+      waLink.rel = 'noopener noreferrer';
+      waLink.setAttribute('data-i18n', 'contact.waButton');
+      waLink.textContent = t('contact.waButton');
+      phoneActions.appendChild(waLink);
+
+      if (floatingWa) {
+        floatingWa.href = waHref;
+        floatingWa.classList.add('active');
+      }
+    }
+  }
+}
+
+function initInteractions() {
+  const langToggle = document.getElementById('langToggle');
+  if (langToggle) {
+    langToggle.addEventListener('click', () => {
+      applyLanguage(currentLang === 'en' ? 'ar' : 'en');
+    });
+  }
+
+  const menuToggle = document.getElementById('menuToggle');
+  const mobileDrawer = document.getElementById('mobileDrawer');
+  if (menuToggle && mobileDrawer) {
+    const closeDrawer = () => {
+      mobileDrawer.classList.remove('open');
+      mobileDrawer.setAttribute('aria-hidden', 'true');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    };
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = mobileDrawer.classList.toggle('open');
+      mobileDrawer.setAttribute('aria-hidden', String(!isOpen));
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    mobileDrawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', closeDrawer);
+    });
+  }
+
+  const copyEmailBtn = document.getElementById('copyEmailBtn');
+  if (copyEmailBtn) {
+    copyEmailBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(CONTACT_CONFIG.email);
+        showToast(t('toastCopiedEmail'));
+      } catch (e) {
+        showToast(CONTACT_CONFIG.email);
+      }
+    });
+  }
+
+  const form = document.getElementById('inquiryForm');
+  const feedback = document.getElementById('formFeedback');
+  if (form && feedback) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const fullName = form.fullName.value.trim();
+      const companyName = form.companyName.value.trim();
+      const workEmail = form.workEmail.value.trim();
+      const projectDetails = form.projectDetails.value.trim();
+
+      const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(workEmail);
+      if (!fullName || !companyName || !emailValid || !projectDetails) {
+        feedback.className = 'form-feedback visible error';
+        feedback.innerHTML = '';
+        const errEl = document.createElement('div');
+        errEl.setAttribute('data-i18n', 'formErrorRequired');
+        errEl.textContent = t('formErrorRequired');
+        feedback.appendChild(errEl);
+        return;
+      }
+
+      lastInquirySummary = [
+        'Al Urduman - Quote Request (alurduman.com)',
+        '------------------------------------------',
+        `Name: ${fullName}`,
+        `Company: ${companyName}`,
+        `Email: ${workEmail}`,
+        '',
+        'Requirement:',
+        projectDetails
+      ].join('\n');
+
+      const subject = encodeURIComponent(`[KSA Request] ${companyName} - ${fullName}`);
+      const body = encodeURIComponent(lastInquirySummary);
+      window.location.href = `mailto:${CONTACT_CONFIG.email}?subject=${subject}&body=${body}`;
+
+      feedback.className = 'form-feedback visible success';
+      feedback.innerHTML = '';
+
+      const msgEl = document.createElement('div');
+      msgEl.setAttribute('data-i18n', 'formSuccessMsg');
+      msgEl.textContent = t('formSuccessMsg');
+      feedback.appendChild(msgEl);
+
+      const copyWrap = document.createElement('div');
+      copyWrap.className = 'inquiry-copy-wrap';
+      const copyBtn = document.createElement('button');
+      copyBtn.type = 'button';
+      copyBtn.className = 'btn btn-outline btn-sm';
+      copyBtn.setAttribute('data-i18n', 'copySummaryBtn');
+      copyBtn.textContent = t('copySummaryBtn');
+      copyBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(lastInquirySummary);
+          showToast(t('toastCopiedSummary'));
+        } catch (err) {
+          showToast(t('toastCopiedSummary'));
+        }
+      });
+      copyWrap.appendChild(copyBtn);
+      feedback.appendChild(copyWrap);
+    });
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  setupContactConfig();
+  initInteractions();
+
+  let savedLang = 'en';
+  try {
+    const stored = localStorage.getItem('alurduman_lang');
+    if (stored === 'ar' || stored === 'en') {
+      savedLang = stored;
+    }
+  } catch (e) {
+    // Ignore restricted storage contexts
+  }
+
+  applyLanguage(savedLang);
+});
