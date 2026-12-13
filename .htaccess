@@ -1,0 +1,7 @@
+# Block public access to Git metadata and dotfiles
+RedirectMatch 404 /\.git
+
+# Enforce HTTPS
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
