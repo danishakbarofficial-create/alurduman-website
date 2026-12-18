@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261218-3">
+  <link rel="stylesheet" href="styles.css?v=20261218-4">
 </head>
 <body>
 
@@ -377,32 +377,93 @@
           </div>
 
           <div class="contact-form-card">
-            <form id="inquiryForm" novalidate>
+            <div class="panel-stripe" aria-hidden="true">
+              <span class="stripe-red"></span>
+              <span class="stripe-blue"></span>
+            </div>
+            <div class="form-card-header">
+              <div>
+                <h3 class="form-card-title" data-i18n="form.cardTitle">Request a Quote</h3>
+                <p class="form-card-sub" data-i18n="form.cardSub">Direct to our KSA engineering desk</p>
+              </div>
+              <span class="form-card-tag" data-i18n="form.cardTag">SAT – THU</span>
+            </div>
+
+            <form id="inquiryForm" class="form-card-body" novalidate>
+              <!-- Invisible anti-spam honeypot -->
+              <div class="hp-field" aria-hidden="true">
+                <label for="companyWebsite">Website</label>
+                <input id="companyWebsite" name="companyWebsite" type="text" tabindex="-1" autocomplete="off">
+              </div>
+
               <div class="form-grid">
                 <div class="form-group">
-                  <label class="form-label" for="fullName" data-i18n="form.nameLabel">Your Name *</label>
-                  <input class="form-control" id="fullName" name="fullName" type="text" required placeholder="e.g., Eng. Ahmed Al-Harbi" data-i18n-placeholder="form.namePlaceholder">
+                  <label class="form-label" for="fullName"><span data-i18n="form.nameLabel">Your Name</span> <span class="req" aria-hidden="true">*</span></label>
+                  <input class="form-control" id="fullName" name="fullName" type="text" autocomplete="name" required placeholder="e.g., Eng. Ahmed Al-Harbi" data-i18n-placeholder="form.namePlaceholder">
                 </div>
 
                 <div class="form-group">
-                  <label class="form-label" for="companyName" data-i18n="form.companyLabel">Company *</label>
-                  <input class="form-control" id="companyName" name="companyName" type="text" required placeholder="Company name" data-i18n-placeholder="form.companyPlaceholder">
+                  <label class="form-label" for="companyName"><span data-i18n="form.companyLabel">Company</span> <span class="req" aria-hidden="true">*</span></label>
+                  <input class="form-control" id="companyName" name="companyName" type="text" autocomplete="organization" required placeholder="Company name" data-i18n-placeholder="form.companyPlaceholder">
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="workEmail"><span data-i18n="form.emailLabel">Work Email</span> <span class="req" aria-hidden="true">*</span></label>
+                  <input class="form-control" id="workEmail" name="workEmail" type="email" autocomplete="email" required placeholder="name@company.com" data-i18n-placeholder="form.emailPlaceholder">
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="ksaCity"><span data-i18n="form.cityLabel">KSA City</span></label>
+                  <select class="form-control form-select" id="ksaCity" name="ksaCity">
+                    <option value="Riyadh" data-i18n="form.cityRiyadh">Riyadh</option>
+                    <option value="Jeddah" data-i18n="form.cityJeddah">Jeddah</option>
+                    <option value="Dammam / Khobar" data-i18n="form.cityEastern">Dammam / Khobar</option>
+                    <option value="Makkah / Madinah" data-i18n="form.cityWest">Makkah / Madinah</option>
+                    <option value="Other KSA" data-i18n="form.cityOther">Other KSA</option>
+                  </select>
                 </div>
 
                 <div class="form-group form-group-full">
-                  <label class="form-label" for="workEmail" data-i18n="form.emailLabel">Work Email *</label>
-                  <input class="form-control" id="workEmail" name="workEmail" type="email" required placeholder="name@company.com" data-i18n-placeholder="form.emailPlaceholder">
+                  <span class="form-label" data-i18n="form.servicesLabel">Services Needed <span class="opt">(Optional)</span></span>
+                  <div class="service-chips" role="group" aria-label="Services Needed">
+                    <label class="svc-chip">
+                      <input type="checkbox" name="services" value="Cabling & Fiber">
+                      <span data-i18n="form.chip1">Cabling &amp; Fiber</span>
+                    </label>
+                    <label class="svc-chip">
+                      <input type="checkbox" name="services" value="Networking & Wi-Fi">
+                      <span data-i18n="form.chip2">Networking &amp; Wi-Fi</span>
+                    </label>
+                    <label class="svc-chip">
+                      <input type="checkbox" name="services" value="CCTV & Access">
+                      <span data-i18n="form.chip3">CCTV &amp; Access</span>
+                    </label>
+                    <label class="svc-chip">
+                      <input type="checkbox" name="services" value="Servers & AMC">
+                      <span data-i18n="form.chip4">Servers &amp; AMC</span>
+                    </label>
+                    <label class="svc-chip">
+                      <input type="checkbox" name="services" value="Subcontracting">
+                      <span data-i18n="form.chip5">Subcontracting</span>
+                    </label>
+                  </div>
                 </div>
 
                 <div class="form-group form-group-full">
-                  <label class="form-label" for="projectDetails" data-i18n="form.detailsLabel">How Can We Help? *</label>
-                  <textarea class="form-control" id="projectDetails" name="projectDetails" required placeholder="Briefly share your city, what you need (Cabling, Wi-Fi, Fortinet, CCTV, Veeam, AMC), or current brands..." data-i18n-placeholder="form.detailsPlaceholder"></textarea>
+                  <label class="form-label" for="projectDetails"><span data-i18n="form.detailsLabel">How Can We Help?</span> <span class="req" aria-hidden="true">*</span></label>
+                  <textarea class="form-control" id="projectDetails" name="projectDetails" required placeholder="Share your project scope, approximate points/devices, or existing brands (Cisco, Fortinet, CommScope, Axis, Veeam)..." data-i18n-placeholder="form.detailsPlaceholder"></textarea>
                 </div>
               </div>
 
               <div class="form-footer">
-                <span class="form-hint" data-i18n="form.hint">Opens an email to info@alurduman.com</span>
-                <button type="submit" class="btn btn-primary" data-i18n="form.submit">Send Request</button>
+                <span class="form-hint">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                  <span data-i18n="form.hint">Sent directly to info@alurduman.com</span>
+                </span>
+                <button type="submit" id="submitBtn" class="btn btn-primary btn-submit">
+                  <span data-i18n="form.submit">Send Request</span>
+                  <span class="btn-arrow" aria-hidden="true">→</span>
+                </button>
               </div>
 
               <div id="formFeedback" class="form-feedback" role="status" aria-live="polite"></div>
@@ -440,6 +501,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=20261218-2"></script>
+  <script src="app.js?v=20261218-4"></script>
 </body>
 </html>

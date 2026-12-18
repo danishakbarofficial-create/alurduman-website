@@ -75,22 +75,40 @@ const TRANSLATIONS = {
     'contact.phoneLabel': 'Direct Phone / WhatsApp',
     'contact.callNow': 'Call',
     'contact.waButton': 'WhatsApp',
-    'form.nameLabel': 'Your Name *',
+    'form.cardTitle': 'Request a Quote',
+    'form.cardSub': 'Direct to our KSA engineering desk',
+    'form.cardTag': 'SAT – THU',
+    'form.nameLabel': 'Your Name',
     'form.namePlaceholder': 'e.g., Eng. Ahmed Al-Harbi',
-    'form.companyLabel': 'Company *',
+    'form.companyLabel': 'Company',
     'form.companyPlaceholder': 'Company name',
-    'form.emailLabel': 'Work Email *',
+    'form.emailLabel': 'Work Email',
     'form.emailPlaceholder': 'name@company.com',
-    'form.detailsLabel': 'How Can We Help? *',
-    'form.detailsPlaceholder': 'Briefly share your city, what you need (Cabling, Wi-Fi, Fortinet, CCTV, Veeam, AMC), or current brands...',
-    'form.hint': 'Opens an email to info@alurduman.com',
+    'form.cityLabel': 'KSA City',
+    'form.cityRiyadh': 'Riyadh',
+    'form.cityJeddah': 'Jeddah',
+    'form.cityEastern': 'Dammam / Khobar',
+    'form.cityWest': 'Makkah / Madinah',
+    'form.cityOther': 'Other KSA',
+    'form.servicesLabel': 'Services Needed (Optional)',
+    'form.chip1': 'Cabling & Fiber',
+    'form.chip2': 'Networking & Wi-Fi',
+    'form.chip3': 'CCTV & Access',
+    'form.chip4': 'Servers & AMC',
+    'form.chip5': 'Subcontracting',
+    'form.detailsLabel': 'How Can We Help?',
+    'form.detailsPlaceholder': 'Share your project scope, approximate points/devices, or existing brands (Cisco, Fortinet, CommScope, Axis, Veeam)...',
+    'form.hint': 'Sent directly to info@alurduman.com',
     'form.submit': 'Send Request',
+    'form.sending': 'Sending...',
     'footer.ksa': 'Kingdom of Saudi Arabia',
     'footer.copy': '© 2026 Al Urduman',
     toastCopiedEmail: 'Email copied: info@alurduman.com',
     toastCopiedSummary: 'Request summary copied to clipboard.',
     formErrorRequired: 'Please complete all required fields with a valid email address.',
-    formSuccessMsg: 'Your email client has been opened with a pre-filled request to info@alurduman.com. You can also copy the summary below.',
+    formSuccessMsg: 'Thank you! Your request has been sent directly to info@alurduman.com. Our team will respond shortly.',
+    formFallbackMsg: 'Direct delivery could not be completed right now. Please open your email app or copy the summary below and send it to info@alurduman.com.',
+    openEmailBtn: 'Open Email App',
     copySummaryBtn: 'Copy Request Summary'
   },
   ar: {
@@ -154,22 +172,40 @@ const TRANSLATIONS = {
     'contact.phoneLabel': 'الهاتف / الواتساب المباشر',
     'contact.callNow': 'اتصال',
     'contact.waButton': 'واتساب',
-    'form.nameLabel': 'الاسم *',
+    'form.cardTitle': 'اطلب عرض سعر',
+    'form.cardSub': 'مباشرةً إلى الفريق الهندسي في المملكة',
+    'form.cardTag': 'السبت – الخميس',
+    'form.nameLabel': 'الاسم الكامل',
     'form.namePlaceholder': 'مثال: م. أحمد الحربي',
-    'form.companyLabel': 'الشركة *',
+    'form.companyLabel': 'الشركة',
     'form.companyPlaceholder': 'اسم المنشأة',
-    'form.emailLabel': 'البريد الإلكتروني للعمل *',
+    'form.emailLabel': 'البريد الإلكتروني للعمل',
     'form.emailPlaceholder': 'name@company.com',
-    'form.detailsLabel': 'كيف يمكننا مساعدتكم؟ *',
-    'form.detailsPlaceholder': 'اذكر المدينة، الخدمة المطلوبة (تمديد شبكات، واي فاي، Fortinet، كاميرات، Veeam، عقد صيانة)، أو الأنظمة الحالية...',
-    'form.hint': 'يفتح رسالة جاهزة إلى info@alurduman.com',
+    'form.cityLabel': 'المدينة في السعودية',
+    'form.cityRiyadh': 'الرياض',
+    'form.cityJeddah': 'جدة',
+    'form.cityEastern': 'الدمام / الخبر',
+    'form.cityWest': 'مكة / المدينة',
+    'form.cityOther': 'مدينة أخرى',
+    'form.servicesLabel': 'الخدمات المطلوبة (اختياري)',
+    'form.chip1': 'الكابلات والألياف',
+    'form.chip2': 'الشبكات والواي فاي',
+    'form.chip3': 'الكاميرات والدخول',
+    'form.chip4': 'الخوادم و AMC',
+    'form.chip5': 'تنفيذ بالباطن',
+    'form.detailsLabel': 'كيف يمكننا مساعدتكم؟',
+    'form.detailsPlaceholder': 'اذكر تفاصيل المشروع أو عدد النقاط التقريبي أو الأنظمة الحالية (Cisco، Fortinet، CommScope، Axis، Veeam)...',
+    'form.hint': 'يُرسل مباشرةً إلى info@alurduman.com',
     'form.submit': 'إرسال الطلب',
+    'form.sending': 'جاري الإرسال...',
     'footer.ksa': 'المملكة العربية السعودية',
     'footer.copy': '© 2026 الأردمان (Al Urduman)',
     toastCopiedEmail: 'تم نسخ البريد: info@alurduman.com',
     toastCopiedSummary: 'تم نسخ ملخص الطلب بنجاح.',
     formErrorRequired: 'يرجى تعبئة جميع الحقول المطلوبة وإدخال بريد إلكتروني صحيح.',
-    formSuccessMsg: 'تم فتح تطبيق البريد لديك مع تجهيز الطلب إلى info@alurduman.com. ويمكنك أيضاً نسخ الملخص أدناه.',
+    formSuccessMsg: 'شكراً لتواصلكم! تم إرسال طلبكم بنجاح مباشرةً إلى info@alurduman.com وسيتواصل معكم فريقنا قريباً.',
+    formFallbackMsg: 'تعذر الإرسال المباشر حالياً. يمكنك فتح تطبيق البريد أو نسخ الملخص أدناه وإرساله إلى info@alurduman.com.',
+    openEmailBtn: 'فتح تطبيق البريد',
     copySummaryBtn: 'نسخ ملخص الطلب'
   }
 };
@@ -325,17 +361,21 @@ function initInteractions() {
 
   const form = document.getElementById('inquiryForm');
   const feedback = document.getElementById('formFeedback');
+  const submitBtn = document.getElementById('submitBtn');
   if (form && feedback) {
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
 
       const fullName = form.fullName.value.trim();
       const companyName = form.companyName.value.trim();
       const workEmail = form.workEmail.value.trim();
+      const ksaCity = form.ksaCity ? form.ksaCity.value : 'Riyadh';
       const projectDetails = form.projectDetails.value.trim();
+      const companyWebsite = form.companyWebsite ? form.companyWebsite.value.trim() : '';
+      const services = Array.from(form.querySelectorAll('input[name="services"]:checked')).map((el) => el.value);
 
       const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(workEmail);
-      if (!fullName || !companyName || !emailValid || !projectDetails) {
+      if (!fullName || !companyName || !emailValid || projectDetails.length < 3) {
         feedback.className = 'form-feedback visible error';
         feedback.innerHTML = '';
         const errEl = document.createElement('div');
@@ -348,28 +388,86 @@ function initInteractions() {
       lastInquirySummary = [
         'Al Urduman - Quote Request (alurduman.com)',
         '------------------------------------------',
-        `Name: ${fullName}`,
-        `Company: ${companyName}`,
-        `Email: ${workEmail}`,
+        `Name:     ${fullName}`,
+        `Company:  ${companyName}`,
+        `Email:    ${workEmail}`,
+        `City:     ${ksaCity}`,
+        `Services: ${services.length ? services.join(', ') : 'Not specified'}`,
         '',
         'Requirement:',
         projectDetails
       ].join('\n');
 
-      const subject = encodeURIComponent(`[KSA Request] ${companyName} - ${fullName}`);
-      const body = encodeURIComponent(lastInquirySummary);
-      window.location.href = `mailto:${CONTACT_CONFIG.email}?subject=${subject}&body=${body}`;
+      const btnLabel = submitBtn ? submitBtn.querySelector('[data-i18n]') : null;
+      if (submitBtn) {
+        submitBtn.disabled = true;
+      }
+      if (btnLabel) {
+        btnLabel.textContent = t('form.sending');
+      }
 
-      feedback.className = 'form-feedback visible success';
+      let delivered = false;
+      try {
+        const res = await fetch('contact.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            fullName,
+            companyName,
+            workEmail,
+            ksaCity,
+            services,
+            projectDetails,
+            companyWebsite
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data && data.ok === true) {
+          delivered = true;
+        }
+      } catch (err) {
+        delivered = false;
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+        }
+        if (btnLabel) {
+          btnLabel.textContent = t('form.submit');
+        }
+      }
+
+      if (delivered) {
+        form.reset();
+        feedback.className = 'form-feedback visible success';
+        feedback.innerHTML = '';
+        const msgEl = document.createElement('div');
+        msgEl.setAttribute('data-i18n', 'formSuccessMsg');
+        msgEl.textContent = t('formSuccessMsg');
+        feedback.appendChild(msgEl);
+        return;
+      }
+
+      // Graceful fallback if direct SMTP endpoint is unavailable
+      const subject = encodeURIComponent(`[KSA Request] ${companyName} - ${fullName} (${ksaCity})`);
+      const body = encodeURIComponent(lastInquirySummary);
+      feedback.className = 'form-feedback visible error';
       feedback.innerHTML = '';
 
       const msgEl = document.createElement('div');
-      msgEl.setAttribute('data-i18n', 'formSuccessMsg');
-      msgEl.textContent = t('formSuccessMsg');
+      msgEl.setAttribute('data-i18n', 'formFallbackMsg');
+      msgEl.textContent = t('formFallbackMsg');
       feedback.appendChild(msgEl);
 
       const copyWrap = document.createElement('div');
       copyWrap.className = 'inquiry-copy-wrap';
+
+      const mailLink = document.createElement('a');
+      mailLink.className = 'btn btn-primary btn-sm';
+      mailLink.href = `mailto:${CONTACT_CONFIG.email}?subject=${subject}&body=${body}`;
+      mailLink.setAttribute('data-i18n', 'openEmailBtn');
+      mailLink.textContent = t('openEmailBtn');
+      copyWrap.appendChild(mailLink);
+
       const copyBtn = document.createElement('button');
       copyBtn.type = 'button';
       copyBtn.className = 'btn btn-outline btn-sm';
