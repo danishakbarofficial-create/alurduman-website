@@ -7,8 +7,11 @@
   --navy-950: #07111F;
   --navy-900: #0B1A2E;
   --navy-800: #122642;
-  --teal-500: #0EA5A0;
-  --teal-600: #0D8C88;
+  --brand-blue: #0074E4;
+  --brand-blue-dark: #005BB5;
+  --brand-blue-light: #60A5FA;
+  --brand-red: #E1251B;
+  --brand-red-dark: #C01D14;
   --slate-50: #F4F7FA;
   --slate-100: #E8EEF5;
   --slate-200: #D5E0EC;
@@ -80,7 +83,7 @@ textarea {
 }
 
 :focus-visible {
-  outline: 2px solid var(--teal-500);
+  outline: 2px solid var(--brand-blue);
   outline-offset: 2px;
 }
 
@@ -122,8 +125,9 @@ textarea {
   align-items: center;
   padding: 5px 13px;
   border-radius: 999px;
-  background-color: rgba(14, 165, 160, 0.1);
-  color: var(--teal-600);
+  background-color: rgba(0, 116, 228, 0.1);
+  color: var(--brand-blue-dark);
+  border: 1px solid rgba(0, 116, 228, 0.2);
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.03em;
@@ -138,9 +142,9 @@ textarea {
 
 .section-dark .eyebrow,
 .hero .eyebrow {
-  background-color: rgba(14, 165, 160, 0.16);
-  color: #5EEAD4;
-  border: 1px solid rgba(94, 234, 212, 0.25);
+  background-color: rgba(225, 37, 27, 0.16);
+  color: #FCA5A5;
+  border: 1px solid rgba(248, 113, 113, 0.3);
 }
 
 .section-title {
@@ -149,6 +153,11 @@ textarea {
   font-weight: 800;
   line-height: 1.22;
   letter-spacing: -0.02em;
+  color: var(--brand-blue);
+}
+
+.section-dark .section-title {
+  color: var(--white);
 }
 
 [dir="rtl"] .section-title {
@@ -183,13 +192,13 @@ textarea {
 }
 
 .btn-primary {
-  background-color: var(--teal-500);
+  background-color: var(--brand-blue);
   color: var(--white);
-  box-shadow: 0 8px 20px rgba(14, 165, 160, 0.26);
+  box-shadow: 0 8px 20px rgba(0, 116, 228, 0.28);
 }
 
 .btn-primary:hover {
-  background-color: var(--teal-600);
+  background-color: var(--brand-blue-dark);
 }
 
 .btn-secondary {
@@ -210,8 +219,8 @@ textarea {
 }
 
 .btn-outline:hover {
-  border-color: var(--teal-500);
-  color: var(--teal-600);
+  border-color: var(--brand-blue);
+  color: var(--brand-blue-dark);
 }
 
 .btn-sm {
@@ -259,9 +268,21 @@ textarea {
 }
 
 .brand-mark {
-  width: 38px;
-  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  padding: 5px 8px;
+  border-radius: 10px;
+  background-color: var(--white);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
   flex-shrink: 0;
+}
+
+.brand-mark img {
+  height: 100%;
+  width: auto;
+  object-fit: contain;
 }
 
 .brand-text {
@@ -333,7 +354,7 @@ textarea {
 
 .lang-toggle:hover {
   background-color: rgba(255, 255, 255, 0.14);
-  border-color: var(--teal-500);
+  border-color: var(--brand-blue);
 }
 
 .menu-toggle {
@@ -396,8 +417,8 @@ textarea {
   align-items: center;
   color: var(--white);
   background:
-    radial-gradient(58% 68% at 15% 28%, rgba(14, 165, 160, 0.2), transparent 60%),
-    radial-gradient(50% 60% at 85% 82%, rgba(37, 99, 235, 0.24), transparent 65%),
+    radial-gradient(58% 68% at 15% 28%, rgba(225, 37, 27, 0.22), transparent 60%),
+    radial-gradient(50% 60% at 85% 82%, rgba(0, 116, 228, 0.28), transparent 65%),
     #060D1A;
 }
 
@@ -564,8 +585,8 @@ textarea {
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background-color: #2DD4BF;
-  box-shadow: 0 0 12px rgba(45, 212, 191, 0.8);
+  background-color: var(--brand-red);
+  box-shadow: 0 0 12px rgba(225, 37, 27, 0.85);
   flex-shrink: 0;
 }
 
@@ -586,9 +607,9 @@ textarea {
 .glass-pill {
   padding: 4px 10px;
   border-radius: 999px;
-  background-color: rgba(14, 165, 160, 0.18);
-  border: 1px solid rgba(94, 234, 212, 0.32);
-  color: #5EEAD4;
+  background-color: rgba(0, 116, 228, 0.2);
+  border: 1px solid rgba(96, 165, 250, 0.35);
+  color: #93C5FD;
   font-family: "JetBrains Mono", ui-monospace, monospace;
   font-size: 0.7rem;
   font-weight: 700;
@@ -637,13 +658,13 @@ textarea {
   height: 100%;
   width: var(--fill, 85%);
   border-radius: 999px;
-  background: linear-gradient(90deg, #0EA5A0 0%, #38BDF8 100%);
+  background: linear-gradient(90deg, #E1251B 0%, #0074E4 62%, #38BDF8 100%);
   transform-origin: left center;
   animation: bar-grow 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s) both;
 }
 
 [dir="rtl"] .glass-bar-fill {
-  background: linear-gradient(270deg, #0EA5A0 0%, #38BDF8 100%);
+  background: linear-gradient(270deg, #E1251B 0%, #0074E4 62%, #38BDF8 100%);
   transform-origin: right center;
 }
 
@@ -695,7 +716,7 @@ textarea {
   content: "";
   width: 1px;
   height: 28px;
-  background: linear-gradient(180deg, #5EEAD4, transparent);
+  background: linear-gradient(180deg, #60A5FA, transparent);
   transform-origin: top center;
   animation: scroll-line 2s ease-in-out infinite;
 }
@@ -736,7 +757,7 @@ textarea {
 .service-card:hover {
   transform: translateY(-3px);
   box-shadow: var(--shadow-md);
-  border-color: var(--teal-500);
+  border-color: var(--brand-blue);
 }
 
 .service-media {
@@ -831,13 +852,14 @@ textarea {
   border-radius: var(--radius-md);
   background-color: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.12);
+  border-inline-start: 3px solid var(--brand-red);
 }
 
 .who-item-title {
   margin: 0 0 4px;
   font-size: 1.08rem;
   font-weight: 700;
-  color: #5EEAD4;
+  color: var(--brand-blue-light);
 }
 
 .who-item-desc {
@@ -895,7 +917,7 @@ textarea {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: var(--ink-500);
+  color: var(--brand-blue);
   margin-bottom: 4px;
 }
 
@@ -971,7 +993,7 @@ textarea {
 
 .form-control:focus {
   outline: none;
-  border-color: var(--teal-500);
+  border-color: var(--brand-blue);
   background-color: var(--white);
 }
 
@@ -1050,7 +1072,7 @@ textarea.form-control {
 }
 
 .footer-meta a:hover {
-  color: #5EEAD4;
+  color: var(--brand-blue-light);
 }
 
 .footer-sep {
@@ -1089,7 +1111,7 @@ textarea.form-control {
   border-radius: var(--radius-sm);
   background-color: var(--navy-950);
   color: var(--white);
-  border: 1px solid var(--teal-500);
+  border: 1px solid var(--brand-blue);
   font-size: 0.875rem;
   font-weight: 600;
   box-shadow: var(--shadow-lg);
@@ -1180,8 +1202,9 @@ textarea.form-control {
   }
 
   .brand-mark {
-    width: 34px;
     height: 34px;
+    padding: 4px 6px;
+    border-radius: 8px;
   }
 
   .brand-name {

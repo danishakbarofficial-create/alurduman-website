@@ -171,7 +171,7 @@ if (!$isAuthed) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow,noarchive">
-  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" type="image/png" href="../favicon.png">
   <title>Al Urduman — Outreach Hub</title>
   <style>
     :root { --bg:#07111F; --card:#0B1A2E; --border:#1E3A5F; --teal:#0EA5A0; --teal-h:#0D8C88; --text:#F8FAFC; --muted:#94A3B8; }
@@ -386,7 +386,7 @@ if (is_file($logPath)) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow,noarchive">
-  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" type="image/png" href="../favicon.png">
   <title>Al Urduman — Outreach Hub</title>
   <style>
     :root {
