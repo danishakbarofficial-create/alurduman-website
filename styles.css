@@ -48,6 +48,7 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-height) + 16px);
   overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -59,6 +60,11 @@ body {
   background-color: var(--white);
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
+}
+
+main {
+  width: 100%;
+  overflow-x: hidden;
 }
 
 [dir="rtl"] body {
@@ -242,6 +248,8 @@ textarea {
   position: sticky;
   top: 0;
   z-index: 100;
+  width: 100%;
+  max-width: 100%;
   height: var(--header-height);
   background-color: rgba(8, 17, 30, 0.55);
   backdrop-filter: blur(10px);
@@ -413,6 +421,8 @@ textarea {
    ========================================================================== */
 .hero {
   position: relative;
+  isolation: isolate;
+  width: 100%;
   overflow: hidden;
   margin-top: calc(var(--header-height) * -1);
   padding-top: calc(var(--header-height) + 68px);
@@ -442,6 +452,9 @@ textarea {
   bottom: 0;
   inset-inline-end: 0;
   width: 56%;
+  height: 100%;
+  max-height: 100%;
+  contain: layout paint;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
@@ -470,6 +483,8 @@ textarea {
   display: grid;
   gap: 12px;
   will-change: transform;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
   animation: wall-up 62s linear infinite;
 }
 
@@ -506,6 +521,10 @@ textarea {
   grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
   gap: clamp(2rem, 4.5vw, 4rem);
   align-items: center;
+}
+
+.hero-grid > * {
+  min-width: 0;
 }
 
 .hero-title {
@@ -638,6 +657,7 @@ textarea {
   font-family: var(--font-mono);
   font-size: 0.73rem;
   color: #94A3B8;
+  overflow-wrap: anywhere;
 }
 
 .panel-arrow {
@@ -1181,7 +1201,7 @@ textarea.form-control {
   .hero-grid,
   .who-grid,
   .contact-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .hero-wall,
@@ -1246,7 +1266,7 @@ textarea.form-control {
 
   .services-grid,
   .form-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .brands-strip {
