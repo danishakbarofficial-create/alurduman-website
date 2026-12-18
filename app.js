@@ -101,8 +101,14 @@ const TRANSLATIONS = {
     'form.hint': 'Sent directly to info@alurduman.com',
     'form.submit': 'Send Request',
     'form.sending': 'Sending...',
-    'footer.ksa': 'Kingdom of Saudi Arabia',
-    'footer.copy': '© 2026 Al Urduman',
+    'footer.desc': 'IT networking, structured cabling, fiber optics, CCTV, access control, and annual maintenance contracts (AMC) across Saudi Arabia.',
+    'footer.linkedin': 'Follow on LinkedIn',
+    'footer.servicesTitle': 'Services',
+    'footer.navTitle': 'Company',
+    'footer.contactTitle': 'Contact',
+    'footer.cities': 'Riyadh • Jeddah • Dammam (KSA)',
+    'footer.backTop': 'Back to top ↑',
+    'footer.copy': '© 2026 Al Urduman. All rights reserved.',
     toastCopiedEmail: 'Email copied: info@alurduman.com',
     toastCopiedSummary: 'Request summary copied to clipboard.',
     formErrorRequired: 'Please complete all required fields with a valid email address.',
@@ -198,8 +204,14 @@ const TRANSLATIONS = {
     'form.hint': 'يُرسل مباشرةً إلى info@alurduman.com',
     'form.submit': 'إرسال الطلب',
     'form.sending': 'جاري الإرسال...',
-    'footer.ksa': 'المملكة العربية السعودية',
-    'footer.copy': '© 2026 الأردمان (Al Urduman)',
+    'footer.desc': 'خدمات الشبكات، تمديد الكابلات والألياف البصرية، كاميرات المراقبة، التحكم بالدخول، وعقود الصيانة السنوية (AMC) في المملكة العربية السعودية.',
+    'footer.linkedin': 'تابعنا على LinkedIn',
+    'footer.servicesTitle': 'الخدمات',
+    'footer.navTitle': 'الشركة',
+    'footer.contactTitle': 'التواصل',
+    'footer.cities': 'الرياض • جدة • الدمام (السعودية)',
+    'footer.backTop': 'العودة للأعلى ↑',
+    'footer.copy': '© 2026 الأردمان (Al Urduman). جميع الحقوق محفوظة.',
     toastCopiedEmail: 'تم نسخ البريد: info@alurduman.com',
     toastCopiedSummary: 'تم نسخ ملخص الطلب بنجاح.',
     formErrorRequired: 'يرجى تعبئة جميع الحقول المطلوبة وإدخال بريد إلكتروني صحيح.',
@@ -288,6 +300,16 @@ function setupContactConfig() {
       callLink.setAttribute('data-i18n', 'contact.callNow');
       callLink.textContent = t('contact.callNow');
       phoneActions.appendChild(callLink);
+
+      const footerPhone = document.getElementById('footerPhoneItem');
+      if (footerPhone) {
+        footerPhone.style.display = 'block';
+        footerPhone.innerHTML = '';
+        const fpLink = document.createElement('a');
+        fpLink.href = 'tel:' + CONTACT_CONFIG.phone.replace(/\s+/g, '');
+        fpLink.textContent = CONTACT_CONFIG.phone.trim();
+        footerPhone.appendChild(fpLink);
+      }
     }
 
     if (hasWa) {

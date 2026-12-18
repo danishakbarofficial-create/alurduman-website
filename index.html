@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261218-4">
+  <link rel="stylesheet" href="styles.css?v=20261218-5">
 </head>
 <body>
 
@@ -474,19 +474,73 @@
     </section>
   </main>
 
-  <!-- Compact Minimal Footer -->
+  <!-- Corporate Footer -->
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <span class="brand-name" data-i18n="brand.name">Al Urduman</span>
-        <span class="footer-sep">•</span>
-        <span data-i18n="footer.ksa">Kingdom of Saudi Arabia</span>
+    <div class="panel-stripe" aria-hidden="true">
+      <span class="stripe-red"></span>
+      <span class="stripe-blue"></span>
+    </div>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col-brand">
+          <a href="#top" class="brand-logo" aria-label="Al Urduman Home">
+            <span class="brand-mark">
+              <img src="images/logo.png?v=20261218-2" alt="Al Urduman Logo" width="444" height="232" loading="lazy">
+            </span>
+            <div class="brand-text">
+              <span class="brand-name" data-i18n="brand.name">Al Urduman</span>
+              <span class="brand-tag" data-i18n="brand.tag">IT &amp; Security Services • KSA</span>
+            </div>
+          </a>
+          <p class="footer-desc" data-i18n="footer.desc">
+            IT networking, structured cabling, fiber optics, CCTV, access control, and annual maintenance contracts (AMC) across Saudi Arabia.
+          </p>
+          <a class="footer-social" href="https://www.linkedin.com/company/alurduman/" target="_blank" rel="noopener noreferrer">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/>
+            </svg>
+            <span data-i18n="footer.linkedin">Follow on LinkedIn</span>
+          </a>
+        </div>
+
+        <div>
+          <h4 class="footer-heading" data-i18n="footer.servicesTitle">Services</h4>
+          <ul class="footer-links">
+            <li><a href="#services" data-i18n="s1.title">Structured Cabling &amp; Fiber</a></li>
+            <li><a href="#services" data-i18n="s2.title">Networking, Wi-Fi &amp; Firewalls</a></li>
+            <li><a href="#services" data-i18n="s3.title">CCTV &amp; Access Control</a></li>
+            <li><a href="#services" data-i18n="s4.title">Servers, Backup &amp; IT AMC</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading" data-i18n="footer.navTitle">Company</h4>
+          <ul class="footer-links">
+            <li><a href="#services" data-i18n="nav.services">Services</a></li>
+            <li><a href="#brands" data-i18n="nav.brands">Brands</a></li>
+            <li><a href="#who" data-i18n="nav.who">Who We Help</a></li>
+            <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading" data-i18n="footer.contactTitle">Contact</h4>
+          <ul class="footer-links footer-contact-list">
+            <li><a href="mailto:info@alurduman.com">info@alurduman.com</a></li>
+            <li id="footerPhoneItem" style="display: none;"></li>
+            <li data-i18n="footer.cities">Riyadh • Jeddah • Dammam (KSA)</li>
+            <li data-i18n="contact.hours">Sat – Thu | 9:00 AM – 6:00 PM AST</li>
+          </ul>
+        </div>
       </div>
 
-      <div class="footer-meta">
-        <a href="mailto:info@alurduman.com">info@alurduman.com</a>
-        <span class="footer-sep">•</span>
-        <span data-i18n="footer.copy">© 2026 Al Urduman</span>
+      <div class="footer-bottom">
+        <span data-i18n="footer.copy">© 2026 Al Urduman. All rights reserved.</span>
+        <div class="footer-meta">
+          <span>alurduman.com</span>
+          <span class="footer-sep">•</span>
+          <a href="#top" class="footer-top-link" data-i18n="footer.backTop">Back to top ↑</a>
+        </div>
       </div>
     </div>
   </footer>
@@ -501,6 +555,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=20261218-4"></script>
+  <script src="app.js?v=20261218-5"></script>
 </body>
 </html>

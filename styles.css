@@ -1145,6 +1145,7 @@ textarea {
 
 .form-select {
   cursor: pointer;
+  padding-inline-end: 34px;
 }
 
 .service-chips {
@@ -1281,25 +1282,104 @@ textarea.form-control {
 }
 
 /* ==========================================================================
-   Compact Minimal Footer
+   Corporate Footer (4-Column Flat Matte)
    ========================================================================== */
 .site-footer {
   background-color: var(--navy-950);
   color: #CBD5E1;
-  padding-block: 26px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
   font-size: 0.88rem;
 }
 
-.footer-inner {
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.55fr 1.15fr 0.8fr 1.15fr;
+  gap: 36px;
+  padding-block: 56px 40px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-col-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.footer-desc {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #94A3B8;
+  max-width: 320px;
+  line-height: 1.65;
+}
+
+.footer-social {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #E2E8F0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+
+.footer-social:hover {
+  border-color: var(--brand-blue);
+  background-color: rgba(0, 86, 179, 0.18);
+  color: var(--white);
+}
+
+.footer-heading {
+  margin: 0 0 14px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+[dir="rtl"] .footer-heading {
+  font-family: var(--font-arabic);
+  font-size: 0.84rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  font-size: 0.87rem;
+  color: #94A3B8;
+}
+
+.footer-links a {
+  color: #CBD5E1;
+  transition: color 0.16s ease;
+}
+
+.footer-links a:hover {
+  color: var(--white);
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  padding-block: 20px 24px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px 24px;
+  font-size: 0.82rem;
+  color: #94A3B8;
 }
 
-.footer-brand,
 .footer-meta {
   display: flex;
   flex-wrap: wrap;
@@ -1307,7 +1387,12 @@ textarea.form-control {
   gap: 10px;
 }
 
-.footer-meta a:hover {
+.footer-top-link {
+  color: #CBD5E1;
+  font-weight: 600;
+}
+
+.footer-top-link:hover {
   color: var(--white);
   text-decoration: underline;
 }
@@ -1407,6 +1492,11 @@ textarea.form-control {
     grid-template-columns: repeat(4, 1fr);
   }
 
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px 32px;
+  }
+
   .nav-links,
   .nav-cta-desktop {
     display: none;
@@ -1439,6 +1529,12 @@ textarea.form-control {
 
   .brands-strip {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 42px 30px;
+    gap: 28px;
   }
 
   .who-photo {
