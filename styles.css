@@ -251,17 +251,16 @@ textarea {
   width: 100%;
   max-width: 100%;
   height: var(--header-height);
-  background-color: rgba(8, 17, 30, 0.55);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: #08111E;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   color: var(--white);
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .site-header.scrolled {
   background-color: #08111E;
-  border-bottom-color: rgba(255, 255, 255, 0.14);
+  border-bottom-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
 }
 
 .nav-inner {
@@ -424,10 +423,9 @@ textarea {
   isolation: isolate;
   width: 100%;
   overflow: hidden;
-  margin-top: calc(var(--header-height) * -1);
-  padding-top: calc(var(--header-height) + 68px);
+  padding-top: 72px;
   padding-bottom: 84px;
-  min-height: clamp(580px, 84svh, 780px);
+  min-height: clamp(540px, 78svh, 720px);
   display: grid;
   align-items: center;
   color: var(--white);
@@ -1256,7 +1254,7 @@ textarea.form-control {
 
   .hero {
     min-height: auto;
-    padding-top: calc(var(--header-height) + 42px);
+    padding-top: 40px;
     padding-bottom: 52px;
   }
 
