@@ -267,6 +267,40 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                 appendLog($logPath, $now, 'AUTO-EMAIL PAUSED via Hub');
                 $_SESSION['flash'] = 'Auto-email scheduler paused.';
             }
+        } elseif ($action === 'import_leads') {
+            $file = $_FILES['leads_file'] ?? null;
+            if (!is_array($file) || ($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
+                $_SESSION['flash'] = 'Upload failed: please select a valid leads.json file.';
+            } elseif ((int) ($file['size'] ?? 0) > 2 * 1024 * 1024) {
+                $_SESSION['flash'] = 'Upload failed: file exceeds 2 MB limit.';
+            } else {
+                $rawUpload = (string) @file_get_contents((string) $file['tmp_name']);
+                $parsed = json_decode($rawUpload, true);
+                if (!is_array($parsed) || !isset($parsed['leads']) || !is_array($parsed['leads'])) {
+                    $_SESSION['flash'] = 'Upload failed: JSON must contain a valid "leads" array.';
+                } else {
+                    $validLeads = [];
+                    foreach ($parsed['leads'] as $item) {
+                        if (is_array($item) && !empty($item['id']) && !empty($item['company'])) {
+                            $validLeads[] = $item;
+                        }
+                    }
+                    if (empty($validLeads)) {
+                        $_SESSION['flash'] = 'Upload failed: no valid leads found in file.';
+                    } else {
+                        withLeads($leadsPath, $lockPath, static function (array &$data) use ($validLeads, $parsed, $now, $logPath): bool {
+                            $data['updated_at'] = $now->format('Y-m-d\TH:i:sP');
+                            if (!empty($parsed['source']) && is_string($parsed['source'])) {
+                                $data['source'] = $parsed['source'];
+                            }
+                            $data['leads'] = $validLeads;
+                            appendLog($logPath, $now, 'LEADS IMPORTED via Hub (' . count($validLeads) . ' leads)');
+                            return true;
+                        });
+                        $_SESSION['flash'] = 'Queue updated successfully (' . count($validLeads) . ' leads loaded).';
+                    }
+                }
+            }
         } elseif (in_array($action, ['mark_wa_sent', 'undo_wa_sent', 'skip_lead', 'unskip_lead'], true) && $leadId !== '') {
             withLeads($leadsPath, $lockPath, static function (array &$data) use ($action, $leadId, $now, $logPath): bool {
                 foreach ($data['leads'] as &$lead) {
@@ -523,8 +557,8 @@ if (is_file($logPath)) {
           $dm = (string) ($lead['decision_maker'] ?? '');
           $enMsg = (string) ($lead['wa_en'] ?? '');
           $arMsg = (string) ($lead['wa_ar'] ?? '');
-          $waEnUrl = 'https://api.whatsapp.com/send?phone=' . rawurlencode($digits) . '&text=' . rawurlencode($enMsg);
-          $waArUrl = 'https://api.whatsapp.com/send?phone=' . rawurlencode($digits) . '&text=' . rawurlencode($arMsg);
+          $waEnUrl = 'https://api.whatsapp.com/send?phone=' . rawurlencode($digits) . '&text=' . str_replace('%3F', '?', rawurlencode($enMsg));
+          $waArUrl = 'https://api.whatsapp.com/send?phone=' . rawurlencode($digits) . '&text=' . str_replace('%3F', '?', rawurlencode($arMsg));
           $isWaSent = !empty($lead['wa_sent']);
           $isEmSent = !empty($lead['email_sent']);
           $isSkipped = !empty($lead['skipped']);
@@ -605,6 +639,18 @@ if (is_file($logPath)) {
           </div>
           <span class="pill <?= $isPaused ? 'pill-warn' : 'pill-ok' ?>"><?= $isPaused ? 'PAUSED' : 'RUNNING' ?></span>
         </div>
+      </div>
+
+      <div class="card">
+        <h2 class="company" style="margin-bottom:6px">Update Queue (Upload leads.json)</h2>
+        <div class="meta" style="margin-bottom:10px">Upload a new <code>leads.json</code> file to replace the outreach queue safely without opening cPanel.</div>
+        <form method="post" action="./" enctype="multipart/form-data" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0">
+          <input type="hidden" name="csrf" value="<?= h($csrfToken) ?>">
+          <input type="hidden" name="action" value="import_leads">
+          <input type="hidden" name="tab" value="email">
+          <input type="file" name="leads_file" accept=".json,application/json" required style="flex:1 1 220px;color:#CBD5E1;font-size:.84rem;background:#060D1A;border:1px solid var(--border);border-radius:8px;padding:7px">
+          <button type="submit" class="btn btn-teal btn-sm" style="flex:0 0 auto">Upload &amp; Load Queue</button>
+        </form>
       </div>
 
       <div class="card">
