@@ -28,6 +28,8 @@ $lockPath = $outreachDir . DIRECTORY_SEPARATOR . 'leads.json.lock';
 $logPath = $outreachDir . DIRECTORY_SEPARATOR . 'outreach.log';
 $pausePath = $outreachDir . DIRECTORY_SEPARATOR . 'pause.flag';
 $ratePath = $outreachDir . DIRECTORY_SEPARATOR . 'login-attempts.json';
+$imapReaderPath = $outreachDir . DIRECTORY_SEPARATOR . 'imap-replies.php';
+$repliesCachePath = $outreachDir . DIRECTORY_SEPARATOR . 'replies-cache.json';
 
 function h(string $value): string
 {
@@ -122,10 +124,39 @@ $tz = new DateTimeZone((string) ($config['timezone'] ?? 'Asia/Riyadh'));
 $now = new DateTimeImmutable('now', $tz);
 $todayStr = $now->format('Y-m-d');
 $waDailyTarget = max(1, (int) ($config['wa_daily_target'] ?? 6));
-$emailDailyLimit = max(1, (int) ($config['email_daily_limit'] ?? 5));
 $windowStart = (string) ($config['window_start'] ?? '09:30');
-$windowEnd = (string) ($config['window_end'] ?? '12:00');
+$windowEnd = (string) ($config['window_end'] ?? '13:30');
 $maxAttempts = max(1, (int) ($config['max_email_attempts'] ?? 3));
+
+// Resolve configured active senders (multi-sender rotation or legacy single sender)
+$activeSenders = [];
+if (!empty($config['senders']) && is_array($config['senders'])) {
+    foreach ($config['senders'] as $s) {
+        if (!is_array($s)) {
+            continue;
+        }
+        $em = strtolower(trim((string) ($s['from_email'] ?? $s['smtp_user'] ?? '')));
+        $pw = (string) ($s['smtp_pass'] ?? '');
+        if ($em !== '' && $pw !== '' && !str_starts_with($pw, 'PASTE_')) {
+            $activeSenders[] = [
+                'email' => $em,
+                'limit' => max(1, (int) ($s['daily_limit'] ?? 5)),
+            ];
+        }
+    }
+}
+if (empty($activeSenders)) {
+    $legacyEmail = strtolower(trim((string) ($config['from_email'] ?? $config['smtp_user'] ?? '')));
+    $activeSenders[] = [
+        'email' => $legacyEmail !== '' ? $legacyEmail : 'default',
+        'limit' => max(1, (int) ($config['email_daily_limit'] ?? 5)),
+    ];
+}
+$emailDailyLimit = 0;
+foreach ($activeSenders as $s) {
+    $emailDailyLimit += (int) $s['limit'];
+}
+$defaultSenderEmail = $activeSenders[0]['email'];
 
 $loginError = '';
 $flashMsg = '';
@@ -245,12 +276,106 @@ function appendLog(string $logPath, DateTimeImmutable $now, string $msg): void
 
 // Handle authenticated POST actions
 $tab = (string) ($_GET['tab'] ?? 'wa');
-if (!in_array($tab, ['wa', 'email'], true)) {
+if (!in_array($tab, ['wa', 'email', 'replies'], true)) {
     $tab = 'wa';
 }
 $filter = (string) ($_GET['filter'] ?? 'today');
 if (!in_array($filter, ['today', 'pending', 'sent', 'skipped'], true)) {
     $filter = 'today';
+}
+$replyFilter = (string) ($_GET['rfilter'] ?? 'all');
+if (!in_array($replyFilter, ['all', 'leads', 'unread', 'bounces'], true)) {
+    $replyFilter = 'all';
+}
+
+function getConfiguredReplyInboxes(array $config): array
+{
+    $inboxes = [];
+    $seen = [];
+    if (!empty($config['reply_inboxes']) && is_array($config['reply_inboxes'])) {
+        foreach ($config['reply_inboxes'] as $box) {
+            if (!is_array($box)) {
+                continue;
+            }
+            $u = trim((string) ($box['user'] ?? ''));
+            $p = (string) ($box['pass'] ?? '');
+            $lbl = trim((string) ($box['label'] ?? $u));
+            if ($u !== '' && $p !== '' && !str_starts_with($p, 'PASTE_') && !isset($seen[strtolower($u)])) {
+                $seen[strtolower($u)] = true;
+                $inboxes[] = ['label' => $lbl, 'user' => $u, 'pass' => $p];
+            }
+        }
+    }
+    if (empty($inboxes) && !empty($config['senders']) && is_array($config['senders'])) {
+        foreach ($config['senders'] as $s) {
+            if (!is_array($s)) {
+                continue;
+            }
+            $u = trim((string) ($s['smtp_user'] ?? $s['from_email'] ?? ''));
+            $p = (string) ($s['smtp_pass'] ?? '');
+            if ($u !== '' && $p !== '' && !str_starts_with($p, 'PASTE_') && !isset($seen[strtolower($u)])) {
+                $seen[strtolower($u)] = true;
+                $short = explode('@', $u)[0] . '@';
+                $inboxes[] = ['label' => $short, 'user' => $u, 'pass' => $p];
+            }
+        }
+    }
+    if (empty($inboxes)) {
+        $u = trim((string) ($config['smtp_user'] ?? ''));
+        $p = (string) ($config['smtp_pass'] ?? '');
+        if ($u !== '' && $p !== '' && !str_starts_with($p, 'PASTE_')) {
+            $short = explode('@', $u)[0] . '@';
+            $inboxes[] = ['label' => $short, 'user' => $u, 'pass' => $p];
+        }
+    }
+    return $inboxes;
+}
+
+function loadRepliesData(array $config, string $imapReaderPath, string $cachePath, DateTimeImmutable $now, bool $forceRefresh = false): array
+{
+    $ttl = 300; // 5 minutes cache
+    if (!$forceRefresh && is_file($cachePath)) {
+        $cached = json_decode((string) @file_get_contents($cachePath), true);
+        if (is_array($cached) && isset($cached['fetched_ts']) && (time() - (int) $cached['fetched_ts']) < $ttl) {
+            return $cached;
+        }
+    }
+    if (!is_file($imapReaderPath)) {
+        return ['missing_reader' => true, 'fetched_at' => '', 'fetched_ts' => 0, 'messages' => [], 'errors' => [], 'inboxes' => []];
+    }
+
+    require_once $imapReaderPath;
+    $inboxes = getConfiguredReplyInboxes($config);
+    $host = (string) ($config['imap_host'] ?? $config['smtp_host'] ?? '');
+    $port = (int) ($config['imap_port'] ?? 993);
+    $reader = new SimpleImapReader($host, $port);
+
+    $allMessages = [];
+    $errors = [];
+    $boxLabels = [];
+    foreach ($inboxes as $box) {
+        $boxLabels[] = $box['user'];
+        try {
+            $msgs = $reader->fetchInbox($box['user'], $box['pass'], $box['label'], 20);
+            foreach ($msgs as $m) {
+                $allMessages[] = $m;
+            }
+        } catch (Throwable $e) {
+            $errors[] = $box['user'] . ': ' . $e->getMessage();
+        }
+    }
+
+    usort($allMessages, static fn(array $a, array $b): int => ($b['timestamp'] ?? 0) <=> ($a['timestamp'] ?? 0));
+    $payload = [
+        'missing_reader' => false,
+        'fetched_at' => $now->format('D, d M Y • H:i') . ' AST',
+        'fetched_ts' => time(),
+        'inboxes' => $boxLabels,
+        'messages' => array_slice($allMessages, 0, 50),
+        'errors' => $errors,
+    ];
+    @file_put_contents($cachePath, json_encode($payload, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), LOCK_EX);
+    return $payload;
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
@@ -266,6 +391,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                 @file_put_contents($pausePath, $now->format(DATE_ATOM), LOCK_EX);
                 appendLog($logPath, $now, 'AUTO-EMAIL PAUSED via Hub');
                 $_SESSION['flash'] = 'Auto-email scheduler paused.';
+            }
+        } elseif ($action === 'refresh_replies') {
+            $res = loadRepliesData($config, $imapReaderPath, $repliesCachePath, $now, true);
+            if (!empty($res['missing_reader'])) {
+                $_SESSION['flash'] = 'Upload imap-replies.php to your private outreach/ folder first.';
+            } elseif (!empty($res['errors'])) {
+                $_SESSION['flash'] = 'Synced with warnings (' . count($res['messages']) . ' emails loaded).';
+            } else {
+                $_SESSION['flash'] = 'Inboxes refreshed (' . count($res['messages']) . ' recent emails).';
             }
         } elseif ($action === 'import_leads') {
             $file = $_FILES['leads_file'] ?? null;
@@ -344,9 +478,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
             });
         }
     }
-    $redirectTab = in_array((string) ($_POST['tab'] ?? 'wa'), ['wa', 'email'], true) ? (string) $_POST['tab'] : 'wa';
+    $redirectTab = in_array((string) ($_POST['tab'] ?? 'wa'), ['wa', 'email', 'replies'], true) ? (string) $_POST['tab'] : 'wa';
     $redirectFilter = in_array((string) ($_POST['filter'] ?? 'today'), ['today', 'pending', 'sent', 'skipped'], true) ? (string) $_POST['filter'] : 'today';
-    header('Location: ./?tab=' . rawurlencode($redirectTab) . '&filter=' . rawurlencode($redirectFilter));
+    $redirectRfilter = in_array((string) ($_POST['rfilter'] ?? 'all'), ['all', 'leads', 'unread', 'bounces'], true) ? (string) $_POST['rfilter'] : 'all';
+    $loc = './?tab=' . rawurlencode($redirectTab);
+    if ($redirectTab === 'wa') {
+        $loc .= '&filter=' . rawurlencode($redirectFilter);
+    } elseif ($redirectTab === 'replies') {
+        $loc .= '&rfilter=' . rawurlencode($redirectRfilter);
+    }
+    header('Location: ' . $loc);
     exit;
 }
 
@@ -361,19 +502,34 @@ $isPaused = is_file($pausePath);
 
 $waSentToday = 0;
 $emailSentToday = 0;
+$sentTodayBySender = [];
+foreach ($activeSenders as $s) {
+    $sentTodayBySender[$s['email']] = 0;
+}
 $waPendingList = [];
 $waSentList = [];
 $skippedList = [];
 $emailQueueList = [];
 $emailSentList = [];
+$leadByEmail = [];
+$leadByDomain = [];
+$freeDomains = ['gmail.com', 'yahoo.com', 'hotmail.com', 'outlook.com', 'live.com', 'icloud.com', 'aol.com'];
 
 foreach ($leads as $lead) {
     $skipped = !empty($lead['skipped']);
     $waSent = !empty($lead['wa_sent']);
     $emailSent = !empty($lead['email_sent']);
     $waDigits = trim((string) ($lead['whatsapp_digits'] ?? ''));
-    $email = trim((string) ($lead['email'] ?? ''));
+    $email = strtolower(trim((string) ($lead['email'] ?? '')));
     $attempts = (int) ($lead['email_attempts'] ?? 0);
+
+    if ($email !== '' && filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $leadByEmail[$email] = $lead;
+        $dom = substr(strrchr($email, '@') ?: '', 1);
+        if ($dom !== '' && !in_array($dom, $freeDomains, true)) {
+            $leadByDomain[$dom] = $lead;
+        }
+    }
 
     if ($skipped) {
         $skippedList[] = $lead;
@@ -393,11 +549,65 @@ foreach ($leads as $lead) {
         $emailSentList[] = $lead;
         if (str_starts_with((string) ($lead['email_sent_at'] ?? ''), $todayStr)) {
             $emailSentToday++;
+            $sentBy = strtolower(trim((string) ($lead['email_sent_by'] ?? $defaultSenderEmail)));
+            if (array_key_exists($sentBy, $sentTodayBySender)) {
+                $sentTodayBySender[$sentBy]++;
+            } else {
+                $sentTodayBySender[$defaultSenderEmail]++;
+            }
         }
     } elseif ($email !== '' && filter_var($email, FILTER_VALIDATE_EMAIL) && $attempts < $maxAttempts) {
         $emailQueueList[] = $lead;
     }
 }
+
+// Load replies data: live/cached when on Replies tab, or cache-only count on other tabs (keeps WA/Email tabs instant!)
+$repliesData = ['missing_reader' => !is_file($imapReaderPath), 'fetched_at' => '', 'messages' => [], 'errors' => [], 'inboxes' => []];
+if ($tab === 'replies') {
+    $repliesData = loadRepliesData($config, $imapReaderPath, $repliesCachePath, $now, false);
+} elseif (is_file($repliesCachePath)) {
+    $cached = json_decode((string) @file_get_contents($repliesCachePath), true);
+    if (is_array($cached)) {
+        $repliesData = $cached;
+    }
+}
+
+$replyMessages = [];
+$leadReplyCount = 0;
+$unreadReplyCount = 0;
+$bounceReplyCount = 0;
+foreach (($repliesData['messages'] ?? []) as $msg) {
+    $fromEm = strtolower(trim((string) ($msg['from_email'] ?? '')));
+    $fromDom = $fromEm !== '' ? substr(strrchr($fromEm, '@') ?: '', 1) : '';
+    $matchedLead = null;
+    if (empty($msg['is_bounce'])) {
+        if ($fromEm !== '' && isset($leadByEmail[$fromEm])) {
+            $matchedLead = $leadByEmail[$fromEm];
+        } elseif ($fromDom !== '' && isset($leadByDomain[$fromDom])) {
+            $matchedLead = $leadByDomain[$fromDom];
+        }
+    }
+    $msg['matched_lead'] = $matchedLead;
+    if ($matchedLead !== null) {
+        $leadReplyCount++;
+    }
+    if (empty($msg['seen']) && empty($msg['is_bounce'])) {
+        $unreadReplyCount++;
+    }
+    if (!empty($msg['is_bounce'])) {
+        $bounceReplyCount++;
+    }
+    $replyMessages[] = $msg;
+}
+
+$replyDisplayList = array_values(array_filter($replyMessages, static function (array $m) use ($replyFilter): bool {
+    return match ($replyFilter) {
+        'leads' => $m['matched_lead'] !== null,
+        'unread' => empty($m['seen']) && empty($m['is_bounce']),
+        'bounces' => !empty($m['is_bounce']),
+        default => true,
+    };
+}));
 
 $remainingWaToday = max(0, $waDailyTarget - $waSentToday);
 $waDisplayList = match ($filter) {
@@ -445,9 +655,14 @@ if (is_file($logPath)) {
     .stat { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:12px; text-align:center; }
     .stat b { display:block; font-size:1.25rem; color:#5EEAD4; }
     .stat span { font-size:.75rem; color:var(--muted); }
-    .tabs { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:14px; }
-    .tab { text-align:center; padding:11px; border-radius:10px; background:var(--surface); border:1px solid var(--border); color:var(--soft); text-decoration:none; font-weight:700; font-size:.92rem; }
+    .tabs { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:14px; }
+    .tab { text-align:center; padding:11px 8px; border-radius:10px; background:var(--surface); border:1px solid var(--border); color:var(--soft); text-decoration:none; font-weight:700; font-size:.9rem; }
     .tab.active { background:var(--teal); border-color:var(--teal); color:#fff; }
+    .badge-lead { background:rgba(14,165,160,.2); color:#5EEAD4; border-color:rgba(94,234,212,.4); }
+    .badge-warn { background:rgba(245,158,11,.18); color:#FCD34D; border-color:rgba(252,211,77,.35); }
+    .badge-unread { background:rgba(59,130,246,.2); color:#93C5FD; border-color:rgba(147,197,253,.35); }
+    .card.reply-lead { border-color:rgba(14,165,160,.6); }
+    .card.reply-unread { box-shadow:inset 3px 0 0 var(--teal); }
     .filters { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
     .fbtn { padding:7px 13px; border-radius:999px; background:var(--surface); border:1px solid var(--border); color:var(--soft); text-decoration:none; font-size:.82rem; font-weight:600; }
     .fbtn.active { background:#E2E8F0; color:#060D1A; border-color:#E2E8F0; }
@@ -527,6 +742,7 @@ if (is_file($logPath)) {
     <nav class="tabs">
       <a class="tab <?= $tab === 'wa' ? 'active' : '' ?>" href="./?tab=wa&amp;filter=<?= h($filter) ?>">WhatsApp 1-Tap</a>
       <a class="tab <?= $tab === 'email' ? 'active' : '' ?>" href="./?tab=email">Email Auto-Queue</a>
+      <a class="tab <?= $tab === 'replies' ? 'active' : '' ?>" href="./?tab=replies">Replies<?= $leadReplyCount > 0 ? ' (' . $leadReplyCount . ')' : ($unreadReplyCount > 0 ? ' (' . $unreadReplyCount . ')' : '') ?></a>
     </nav>
 
     <?php if ($tab === 'wa'): ?>
@@ -630,12 +846,17 @@ if (is_file($logPath)) {
         </article>
         <?php endforeach; ?>
       <?php endif; ?>
-    <?php else: ?>
+    <?php elseif ($tab === 'email'): ?>
       <div class="card">
         <div class="card-head">
           <div>
             <h2 class="company">Schedule: Sun – Thu, <?= h($windowStart) ?> – <?= h($windowEnd) ?> AST</h2>
-            <div class="meta">Sends 1 personalized email every ~20 min via <?= h((string) ($config['from_email'] ?? '')) ?> • Max <?= $emailDailyLimit ?>/day</div>
+            <div class="meta">Sends 1 personalized email every ~20 min • Max <?= $emailDailyLimit ?>/day (<?= count($activeSenders) ?> sender<?= count($activeSenders) > 1 ? 's' : '' ?> rotating)</div>
+            <div class="meta" style="margin-top:6px">
+              <?php foreach ($activeSenders as $sIdx => $s): ?>
+                <?= $sIdx > 0 ? ' &nbsp;•&nbsp; ' : '' ?><strong><?= h($s['email']) ?>:</strong> <?= (int) ($sentTodayBySender[$s['email']] ?? 0) ?>/<?= (int) $s['limit'] ?> today
+              <?php endforeach; ?>
+            </div>
           </div>
           <span class="pill <?= $isPaused ? 'pill-warn' : 'pill-ok' ?>"><?= $isPaused ? 'PAUSED' : 'RUNNING' ?></span>
         </div>
@@ -689,6 +910,9 @@ if (is_file($logPath)) {
               <div>
                 <strong><?= h((string) $lead['company']) ?></strong>
                 <span class="meta"> — <?= h((string) $lead['email']) ?></span>
+                <?php if (!empty($lead['email_sent_by'])): ?>
+                  <span class="meta"> • via <?= h((string) $lead['email_sent_by']) ?></span>
+                <?php endif; ?>
               </div>
               <span class="meta"><?= h(substr((string) ($lead['email_sent_at'] ?? ''), 0, 16)) ?></span>
             </div>
@@ -708,6 +932,109 @@ if (is_file($logPath)) {
           <?php endif; ?>
         </div>
       </div>
+    <?php elseif ($tab === 'replies'): ?>
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="company">Incoming Replies &amp; Inbox Monitor</h2>
+            <div class="meta">
+              <?php if (!empty($repliesData['inboxes'])): ?>
+                Monitoring: <?= h(implode(' • ', $repliesData['inboxes'])) ?>
+              <?php else: ?>
+                Configure <code>reply_inboxes</code> in <code>config.php</code> to monitor your mailboxes.
+              <?php endif; ?>
+              <?php if (!empty($repliesData['fetched_at'])): ?>
+                <br>Last synced: <?= h((string) $repliesData['fetched_at']) ?> (auto-refreshes every 5 min)
+              <?php endif; ?>
+            </div>
+          </div>
+          <form method="post" action="./" style="margin:0">
+            <input type="hidden" name="csrf" value="<?= h($csrfToken) ?>">
+            <input type="hidden" name="action" value="refresh_replies">
+            <input type="hidden" name="tab" value="replies">
+            <input type="hidden" name="rfilter" value="<?= h($replyFilter) ?>">
+            <button type="submit" class="btn btn-teal btn-sm">Refresh Inbox Now</button>
+          </form>
+        </div>
+        <?php if (!empty($repliesData['errors'])): ?>
+          <div class="meta" style="color:#FCA5A5;margin-top:8px">
+            <?php foreach ($repliesData['errors'] as $err): ?>
+              <div>Warning: <?= h((string) $err) ?></div>
+            <?php endforeach; ?>
+          </div>
+        <?php endif; ?>
+      </div>
+
+      <?php if (!empty($repliesData['missing_reader'])): ?>
+        <div class="empty">
+          <strong>One-time file upload needed:</strong><br>
+          Upload <code>imap-replies.php</code> into your private <code>outreach/</code> folder on cPanel to view client replies right here.
+        </div>
+      <?php else: ?>
+        <div class="filters">
+          <a class="fbtn <?= $replyFilter === 'all' ? 'active' : '' ?>" href="./?tab=replies&amp;rfilter=all">All (<?= count($replyMessages) ?>)</a>
+          <a class="fbtn <?= $replyFilter === 'leads' ? 'active' : '' ?>" href="./?tab=replies&amp;rfilter=leads">Lead Replies (<?= $leadReplyCount ?>)</a>
+          <a class="fbtn <?= $replyFilter === 'unread' ? 'active' : '' ?>" href="./?tab=replies&amp;rfilter=unread">Unread (<?= $unreadReplyCount ?>)</a>
+          <a class="fbtn <?= $replyFilter === 'bounces' ? 'active' : '' ?>" href="./?tab=replies&amp;rfilter=bounces">Bounces (<?= $bounceReplyCount ?>)</a>
+        </div>
+
+        <?php if (empty($replyDisplayList)): ?>
+          <div class="empty">
+            No messages in this view yet. Click <strong>Refresh Inbox Now</strong> to check for new replies.
+          </div>
+        <?php else: ?>
+          <?php foreach ($replyDisplayList as $msg):
+            $mLead = $msg['matched_lead'];
+            $isBounce = !empty($msg['is_bounce']);
+            $isUnread = empty($msg['seen']) && !$isBounce;
+            $fromName = (string) ($msg['from_name'] ?? 'Unknown');
+            $fromEmail = (string) ($msg['from_email'] ?? '');
+            $subj = (string) ($msg['subject'] ?? '(No subject)');
+            $boxLbl = (string) ($msg['mailbox_label'] ?? '');
+            $ts = (int) ($msg['timestamp'] ?? 0);
+            $dateStr = $ts > 0 ? (new DateTimeImmutable('@' . $ts))->setTimezone($tz)->format('D, d M • H:i') . ' AST' : (string) ($msg['date_raw'] ?? '');
+            $snippet = (string) ($msg['snippet'] ?? '');
+            $replyMailto = $fromEmail !== '' ? 'mailto:' . rawurlencode($fromEmail) . '?subject=' . rawurlencode((stripos($subj, 're:') === 0 ? $subj : 'Re: ' . $subj)) : '';
+            $waDigits = is_array($mLead) ? trim((string) ($mLead['whatsapp_digits'] ?? '')) : '';
+          ?>
+          <article class="card <?= $mLead !== null ? 'reply-lead' : '' ?> <?= $isUnread ? 'reply-unread' : '' ?>">
+            <div class="card-head">
+              <div>
+                <h2 class="company"><?= h($subj) ?></h2>
+                <div class="meta">
+                  <strong><?= h($fromName) ?></strong><?= $fromEmail !== '' && $fromEmail !== $fromName ? ' &lt;' . h($fromEmail) . '&gt;' : '' ?>
+                  • <?= h($dateStr) ?>
+                </div>
+                <?php if (is_array($mLead)): ?>
+                  <div class="meta" style="color:#5EEAD4;margin-top:3px">
+                    Matched Lead: <strong><?= h((string) $mLead['company']) ?></strong> (<?= h((string) $mLead['category']) ?> • <?= h((string) $mLead['city']) ?>)
+                  </div>
+                <?php endif; ?>
+              </div>
+              <div class="badges">
+                <?php if ($boxLbl !== ''): ?><span class="badge"><?= h($boxLbl) ?></span><?php endif; ?>
+                <?php if ($mLead !== null): ?><span class="badge badge-lead">LEAD REPLY</span><?php endif; ?>
+                <?php if ($isUnread): ?><span class="badge badge-unread">UNREAD</span><?php endif; ?>
+                <?php if ($isBounce): ?><span class="badge badge-warn">BOUNCE</span><?php endif; ?>
+              </div>
+            </div>
+
+            <?php if ($snippet !== ''): ?>
+              <div class="msg-box"><?= h($snippet) ?></div>
+            <?php endif; ?>
+
+            <div class="actions">
+              <?php if ($replyMailto !== '' && !$isBounce): ?>
+                <a class="btn btn-teal btn-sm" href="<?= h($replyMailto) ?>">Reply via Email</a>
+              <?php endif; ?>
+              <?php if ($waDigits !== ''): ?>
+                <a class="btn btn-wa btn-sm" href="https://api.whatsapp.com/send?phone=<?= h(rawurlencode($waDigits)) ?>" target="_blank" rel="noopener noreferrer">Open WhatsApp</a>
+              <?php endif; ?>
+            </div>
+          </article>
+          <?php endforeach; ?>
+        <?php endif; ?>
+      <?php endif; ?>
     <?php endif; ?>
   </div>
 
