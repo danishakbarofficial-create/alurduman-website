@@ -422,16 +422,76 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                     if (empty($validLeads)) {
                         $_SESSION['flash'] = 'Upload failed: no valid leads found in file.';
                     } else {
-                        withLeads($leadsPath, $lockPath, static function (array &$data) use ($validLeads, $parsed, $now, $logPath): bool {
+                        $preservedSent = 0;
+                        withLeads($leadsPath, $lockPath, static function (array &$data) use ($validLeads, $parsed, $now, $logPath, &$preservedSent): bool {
+                            $prevById = [];
+                            $prevByEmail = [];
+                            $prevByWa = [];
+                            foreach (($data['leads'] ?? []) as $old) {
+                                if (!is_array($old)) {
+                                    continue;
+                                }
+                                $oid = (string) ($old['id'] ?? '');
+                                $oem = strtolower(trim((string) ($old['email'] ?? '')));
+                                $owa = trim((string) ($old['whatsapp_digits'] ?? ''));
+                                if ($oid !== '') {
+                                    $prevById[$oid] = $old;
+                                }
+                                if ($oem !== '') {
+                                    $prevByEmail[$oem] = $old;
+                                }
+                                if ($owa !== '') {
+                                    $prevByWa[$owa] = $old;
+                                }
+                            }
+
+                            $merged = [];
+                            foreach ($validLeads as $item) {
+                                $nid = (string) ($item['id'] ?? '');
+                                $nem = strtolower(trim((string) ($item['email'] ?? '')));
+                                $nwa = trim((string) ($item['whatsapp_digits'] ?? ''));
+                                $prev = ($nid !== '' && isset($prevById[$nid])) ? $prevById[$nid]
+                                    : (($nem !== '' && isset($prevByEmail[$nem])) ? $prevByEmail[$nem]
+                                    : (($nwa !== '' && isset($prevByWa[$nwa])) ? $prevByWa[$nwa] : null));
+
+                                if (is_array($prev)) {
+                                    if (!empty($prev['email_sent'])) {
+                                        $item['email_sent'] = true;
+                                        $item['email_sent_at'] = (string) ($prev['email_sent_at'] ?? '');
+                                        if (!empty($prev['email_sent_by'])) {
+                                            $item['email_sent_by'] = (string) $prev['email_sent_by'];
+                                        }
+                                        $preservedSent++;
+                                    }
+                                    if (!empty($prev['wa_sent'])) {
+                                        $item['wa_sent'] = true;
+                                        $item['wa_sent_at'] = (string) ($prev['wa_sent_at'] ?? '');
+                                    }
+                                    if (!empty($prev['skipped'])) {
+                                        $item['skipped'] = true;
+                                    }
+                                    if (!empty($item['skipped'])) {
+                                        $item['status'] = 'Skipped';
+                                    } elseif (!empty($item['wa_sent']) && !empty($item['email_sent'])) {
+                                        $item['status'] = 'WA + Email Sent';
+                                    } elseif (!empty($item['wa_sent'])) {
+                                        $item['status'] = 'WA Sent';
+                                    } elseif (!empty($item['email_sent'])) {
+                                        $item['status'] = 'Email Sent';
+                                    }
+                                }
+                                $merged[] = $item;
+                            }
+
                             $data['updated_at'] = $now->format('Y-m-d\TH:i:sP');
                             if (!empty($parsed['source']) && is_string($parsed['source'])) {
                                 $data['source'] = $parsed['source'];
                             }
-                            $data['leads'] = $validLeads;
-                            appendLog($logPath, $now, 'LEADS IMPORTED via Hub (' . count($validLeads) . ' leads)');
+                            $data['leads'] = $merged;
+                            appendLog($logPath, $now, 'LEADS IMPORTED via Hub (' . count($merged) . ' leads, preserved ' . $preservedSent . ' sent)');
                             return true;
                         });
-                        $_SESSION['flash'] = 'Queue updated successfully (' . count($validLeads) . ' leads loaded).';
+                        $_SESSION['flash'] = 'Queue updated (' . count($validLeads) . ' leads loaded, ' . $preservedSent . ' already-sent statuses preserved).';
                     }
                 }
             }

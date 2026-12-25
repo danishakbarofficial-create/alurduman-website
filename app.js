@@ -9,8 +9,8 @@
  */
 const CONTACT_CONFIG = {
   email: 'info@alurduman.com',
-  phone: '',
-  whatsapp: ''
+  phone: '+966 50 268 4940',
+  whatsapp: '966502684940'
 };
 
 const TRANSLATIONS = {
@@ -314,7 +314,8 @@ function setupContactConfig() {
 
     if (hasWa) {
       const cleanWa = CONTACT_CONFIG.whatsapp.replace(/\D/g, '');
-      const waHref = 'https://wa.me/' + cleanWa;
+      const waText = encodeURIComponent('Assalamu Alaikum Al Urduman team, I would like to inquire about your IT and security services in KSA.');
+      const waHref = 'https://wa.me/' + cleanWa + '?text=' + waText;
       const waLink = document.createElement('a');
       waLink.className = 'btn btn-primary btn-sm';
       waLink.href = waHref;
