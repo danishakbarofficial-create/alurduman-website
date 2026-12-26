@@ -23,7 +23,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261226-2">
+  <link rel="stylesheet" href="styles.css?v=20261226-3">
 </head>
 
 <body>
@@ -303,6 +303,7 @@
           </p>
         </div>
 
+        <div class="opt-banner"><span>OPTION 1</span> 2-Column Architectural Cards (4×2 Grid)</div>
         <div class="brands-bento">
           <!-- 01 -->
           <article class="brand-card">
@@ -441,6 +442,192 @@
         <p class="brands-note" data-i18n="brands.note">
           We supply genuine equipment and software licenses with official warranty, and also maintain existing multi-brand systems under AMC.
         </p>
+
+        <!-- ==================== OPTION 2: INTERACTIVE FILTER TABS + SWISS LOGO GRID ==================== -->
+        <div class="opt-divider"></div>
+        <div class="opt-banner"><span>OPTION 2</span> Interactive Category Filter Tabs + Symmetrical Logo Grid</div>
+
+        <div class="brands-opt2" id="brandsOpt2">
+          <div class="b2-tabs" role="tablist" aria-label="Filter Brands by Category">
+            <button type="button" class="b2-tab active" data-cat="all">All Brands</button>
+            <button type="button" class="b2-tab" data-cat="networking">Networking &amp; Wi-Fi</button>
+            <button type="button" class="b2-tab" data-cat="telephony">Telephony &amp; AV</button>
+            <button type="button" class="b2-tab" data-cat="cabling">Cabling &amp; Fiber</button>
+            <button type="button" class="b2-tab" data-cat="passive">Passive Items</button>
+            <button type="button" class="b2-tab" data-cat="ups">Batteries &amp; UPS</button>
+            <button type="button" class="b2-tab" data-cat="cctv">CCTV &amp; Access</button>
+            <button type="button" class="b2-tab" data-cat="firewall">Firewalls &amp; Servers</button>
+            <button type="button" class="b2-tab" data-cat="software">Software &amp; Licensing</button>
+          </div>
+
+          <div class="b2-grid" id="b2Grid" dir="ltr">
+            <div class="b2-tile" data-cats="networking"><img src="images/brands/cisco.png" alt="Cisco" class="bl-h34" loading="lazy"><span class="b2-tag">Networking &amp; Wi-Fi</span></div>
+            <div class="b2-tile" data-cats="networking"><img src="images/brands/aruba.png" alt="HPE Aruba" class="bl-h34" loading="lazy"><span class="b2-tag">Networking &amp; Wi-Fi</span></div>
+            <div class="b2-tile" data-cats="networking firewall"><img src="images/brands/dell.png" alt="Dell" class="bl-h34" loading="lazy"><span class="b2-tag">Networking &amp; Servers</span></div>
+            <div class="b2-tile" data-cats="networking"><span class="bl-ubiq"><img src="images/brands/ubiquiti.png" alt="Ubiquiti" loading="lazy">Ubiquiti</span><span class="b2-tag">Networking &amp; Wi-Fi</span></div>
+            <div class="b2-tile" data-cats="networking"><img src="images/brands/tplink.png" alt="TP-Link" class="bl-h28" loading="lazy"><span class="b2-tag">Networking &amp; Wi-Fi</span></div>
+            <div class="b2-tile" data-cats="networking"><img src="images/brands/dlink.png" alt="D-Link" class="bl-h21" loading="lazy"><span class="b2-tag">Networking &amp; Wi-Fi</span></div>
+            <div class="b2-tile" data-cats="networking"><img src="images/brands/ruijie.png" alt="Ruijie" class="bl-h24" loading="lazy"><span class="b2-tag">Networking &amp; Wi-Fi</span></div>
+
+            <div class="b2-tile" data-cats="telephony"><img src="images/brands/3cx.png" alt="3CX" class="bl-h28" loading="lazy"><span class="b2-tag">Telephony &amp; AV</span></div>
+            <div class="b2-tile" data-cats="telephony"><img src="images/brands/grandstream.png" alt="Grandstream" class="bl-h38" loading="lazy"><span class="b2-tag">Telephony &amp; AV</span></div>
+            <div class="b2-tile" data-cats="telephony"><img src="images/brands/avaya.png" alt="Avaya" class="bl-h22" loading="lazy"><span class="b2-tag">Telephony &amp; AV</span></div>
+            <div class="b2-tile" data-cats="telephony"><img src="images/brands/mitel.png" alt="Mitel" class="bl-h26" loading="lazy"><span class="b2-tag">Telephony &amp; AV</span></div>
+            <div class="b2-tile" data-cats="telephony"><img src="images/brands/panasonic.png" alt="Panasonic" class="bl-h20" loading="lazy"><span class="b2-tag">Telephony &amp; AV</span></div>
+
+            <div class="b2-tile" data-cats="cabling"><img src="images/brands/belden.png" alt="Belden" class="bl-h23" loading="lazy"><span class="b2-tag">Cabling &amp; Fiber</span></div>
+            <div class="b2-tile" data-cats="cabling"><img src="images/brands/corning.png" alt="Corning" class="bl-h21" loading="lazy"><span class="b2-tag">Cabling &amp; Fiber</span></div>
+            <div class="b2-tile" data-cats="cabling"><img src="images/brands/commscope.png" alt="CommScope" class="bl-h20" loading="lazy"><span class="b2-tag">Cabling &amp; Fiber</span></div>
+            <div class="b2-tile" data-cats="cabling"><img src="images/brands/3m.png" alt="3M" class="bl-h28" loading="lazy"><span class="b2-tag">Cabling &amp; Fiber</span></div>
+
+            <div class="b2-tile" data-cats="ups"><img src="images/brands/eaton.png" alt="Eaton" class="bl-h22" loading="lazy"><span class="b2-tag">Batteries &amp; UPS</span></div>
+            <div class="b2-tile" data-cats="ups"><img src="images/brands/apc.png" alt="APC" class="bl-h32" loading="lazy"><span class="b2-tag">Batteries &amp; UPS</span></div>
+            <div class="b2-tile" data-cats="ups"><img src="images/brands/schneider.png" alt="Schneider Electric" class="bl-h28" loading="lazy"><span class="b2-tag">Batteries &amp; UPS</span></div>
+            <div class="b2-tile" data-cats="ups"><img src="images/brands/cspower.png" alt="CSPower" class="bl-h32" loading="lazy"><span class="b2-tag">Batteries &amp; UPS</span></div>
+            <div class="b2-tile" data-cats="ups"><img src="images/brands/vertiv.png" alt="Vertiv" class="bl-h26" loading="lazy"><span class="b2-tag">Batteries &amp; UPS</span></div>
+
+            <div class="b2-tile" data-cats="cctv"><img src="images/brands/hikvision.png" alt="Hikvision" class="bl-h20" loading="lazy"><span class="b2-tag">CCTV &amp; Access</span></div>
+            <div class="b2-tile" data-cats="cctv"><img src="images/brands/dahua.png" alt="Dahua" class="bl-h32" loading="lazy"><span class="b2-tag">CCTV &amp; Access</span></div>
+            <div class="b2-tile" data-cats="cctv"><img src="images/brands/axis.png" alt="Axis Communications" class="bl-h32" loading="lazy"><span class="b2-tag">CCTV &amp; Access</span></div>
+            <div class="b2-tile" data-cats="cctv"><img src="images/brands/vanguard.png" alt="Vanguard" class="bl-h26" loading="lazy"><span class="b2-tag">CCTV &amp; Access</span></div>
+
+            <div class="b2-tile" data-cats="firewall"><img src="images/brands/fortinet.png" alt="Fortinet" class="bl-h19" loading="lazy"><span class="b2-tag">Firewalls &amp; Servers</span></div>
+            <div class="b2-tile" data-cats="firewall"><img src="images/brands/paloalto.png" alt="Palo Alto Networks" class="bl-h26" loading="lazy"><span class="b2-tag">Firewalls &amp; Servers</span></div>
+            <div class="b2-tile" data-cats="firewall"><span class="bl-cyberoam">Cyber<span>oam</span></span><span class="b2-tag">Firewalls &amp; Servers</span></div>
+            <div class="b2-tile" data-cats="firewall"><img src="images/brands/hpe.png" alt="HPE" class="bl-h34" loading="lazy"><span class="b2-tag">Firewalls &amp; Servers</span></div>
+
+            <div class="b2-tile" data-cats="software"><img src="images/brands/microsoft.png" alt="Microsoft" class="bl-h24" loading="lazy"><span class="b2-tag">Software &amp; Licensing</span></div>
+          </div>
+
+          <div class="b2-extras" id="b2Extras">
+            <div class="b2-extra-box" data-extra="passive">
+              <div class="b2-extra-label">Passive Items</div>
+              <div class="b2-extra-items">Copper Patch Panels &nbsp;·&nbsp; Fiber Patch Panels &nbsp;·&nbsp; Closures &nbsp;·&nbsp; Faceplates &nbsp;·&nbsp; Modules</div>
+            </div>
+            <div class="b2-extra-box" data-extra="software">
+              <div class="b2-extra-label">Software &amp; Licensing</div>
+              <div class="b2-extra-items">Microsoft Licenses &nbsp;·&nbsp; ERP &nbsp;·&nbsp; CRM &nbsp;·&nbsp; Antivirus &nbsp;·&nbsp; Customized Software</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== OPTION 3: SMOOTH INFINITE MARQUEE + 4-COL CATEGORY SUMMARY ==================== -->
+        <div class="opt-divider"></div>
+        <div class="opt-banner"><span>OPTION 3</span> Smooth Auto-Scrolling Logo Strip + 4-Column Category Breakdown</div>
+
+        <div class="brands-opt3">
+          <div class="b3-marquee" dir="ltr" aria-label="Brand Logos Strip">
+            <div class="b3-track">
+              <div class="b3-set">
+                <img src="images/brands/cisco.png" alt="Cisco" class="bl-h34" loading="lazy">
+                <img src="images/brands/aruba.png" alt="HPE Aruba" class="bl-h34" loading="lazy">
+                <img src="images/brands/dell.png" alt="Dell" class="bl-h32" loading="lazy">
+                <span class="bl-ubiq"><img src="images/brands/ubiquiti.png" alt="Ubiquiti" loading="lazy">Ubiquiti</span>
+                <img src="images/brands/tplink.png" alt="TP-Link" class="bl-h26" loading="lazy">
+                <img src="images/brands/dlink.png" alt="D-Link" class="bl-h20" loading="lazy">
+                <img src="images/brands/ruijie.png" alt="Ruijie" class="bl-h24" loading="lazy">
+                <img src="images/brands/3cx.png" alt="3CX" class="bl-h26" loading="lazy">
+                <img src="images/brands/grandstream.png" alt="Grandstream" class="bl-h36" loading="lazy">
+                <img src="images/brands/avaya.png" alt="Avaya" class="bl-h21" loading="lazy">
+                <img src="images/brands/mitel.png" alt="Mitel" class="bl-h26" loading="lazy">
+                <img src="images/brands/panasonic.png" alt="Panasonic" class="bl-h19" loading="lazy">
+                <img src="images/brands/belden.png" alt="Belden" class="bl-h22" loading="lazy">
+                <img src="images/brands/corning.png" alt="Corning" class="bl-h20" loading="lazy">
+                <img src="images/brands/commscope.png" alt="CommScope" class="bl-h20" loading="lazy">
+                <img src="images/brands/3m.png" alt="3M" class="bl-h26" loading="lazy">
+                <img src="images/brands/eaton.png" alt="Eaton" class="bl-h21" loading="lazy">
+                <img src="images/brands/apc.png" alt="APC" class="bl-h30" loading="lazy">
+                <img src="images/brands/schneider.png" alt="Schneider Electric" class="bl-h28" loading="lazy">
+                <img src="images/brands/cspower.png" alt="CSPower" class="bl-h30" loading="lazy">
+                <img src="images/brands/vertiv.png" alt="Vertiv" class="bl-h25" loading="lazy">
+                <img src="images/brands/hikvision.png" alt="Hikvision" class="bl-h20" loading="lazy">
+                <img src="images/brands/dahua.png" alt="Dahua" class="bl-h30" loading="lazy">
+                <img src="images/brands/axis.png" alt="Axis" class="bl-h30" loading="lazy">
+                <img src="images/brands/vanguard.png" alt="Vanguard" class="bl-h24" loading="lazy">
+                <img src="images/brands/fortinet.png" alt="Fortinet" class="bl-h19" loading="lazy">
+                <img src="images/brands/paloalto.png" alt="Palo Alto" class="bl-h26" loading="lazy">
+                <span class="bl-cyberoam">Cyber<span>oam</span></span>
+                <img src="images/brands/hpe.png" alt="HPE" class="bl-h34" loading="lazy">
+                <img src="images/brands/microsoft.png" alt="Microsoft" class="bl-h23" loading="lazy">
+              </div>
+              <div class="b3-set" aria-hidden="true">
+                <img src="images/brands/cisco.png" alt="" class="bl-h34" loading="lazy">
+                <img src="images/brands/aruba.png" alt="" class="bl-h34" loading="lazy">
+                <img src="images/brands/dell.png" alt="" class="bl-h32" loading="lazy">
+                <span class="bl-ubiq"><img src="images/brands/ubiquiti.png" alt="" loading="lazy">Ubiquiti</span>
+                <img src="images/brands/tplink.png" alt="" class="bl-h26" loading="lazy">
+                <img src="images/brands/dlink.png" alt="" class="bl-h20" loading="lazy">
+                <img src="images/brands/ruijie.png" alt="" class="bl-h24" loading="lazy">
+                <img src="images/brands/3cx.png" alt="" class="bl-h26" loading="lazy">
+                <img src="images/brands/grandstream.png" alt="" class="bl-h36" loading="lazy">
+                <img src="images/brands/avaya.png" alt="" class="bl-h21" loading="lazy">
+                <img src="images/brands/mitel.png" alt="" class="bl-h26" loading="lazy">
+                <img src="images/brands/panasonic.png" alt="" class="bl-h19" loading="lazy">
+                <img src="images/brands/belden.png" alt="" class="bl-h22" loading="lazy">
+                <img src="images/brands/corning.png" alt="" class="bl-h20" loading="lazy">
+                <img src="images/brands/commscope.png" alt="" class="bl-h20" loading="lazy">
+                <img src="images/brands/3m.png" alt="" class="bl-h26" loading="lazy">
+                <img src="images/brands/eaton.png" alt="" class="bl-h21" loading="lazy">
+                <img src="images/brands/apc.png" alt="" class="bl-h30" loading="lazy">
+                <img src="images/brands/schneider.png" alt="" class="bl-h28" loading="lazy">
+                <img src="images/brands/cspower.png" alt="" class="bl-h30" loading="lazy">
+                <img src="images/brands/vertiv.png" alt="" class="bl-h25" loading="lazy">
+                <img src="images/brands/hikvision.png" alt="" class="bl-h20" loading="lazy">
+                <img src="images/brands/dahua.png" alt="" class="bl-h30" loading="lazy">
+                <img src="images/brands/axis.png" alt="" class="bl-h30" loading="lazy">
+                <img src="images/brands/vanguard.png" alt="" class="bl-h24" loading="lazy">
+                <img src="images/brands/fortinet.png" alt="" class="bl-h19" loading="lazy">
+                <img src="images/brands/paloalto.png" alt="" class="bl-h26" loading="lazy">
+                <span class="bl-cyberoam">Cyber<span>oam</span></span>
+                <img src="images/brands/hpe.png" alt="" class="bl-h34" loading="lazy">
+                <img src="images/brands/microsoft.png" alt="" class="bl-h23" loading="lazy">
+              </div>
+            </div>
+          </div>
+
+          <div class="b3-summary">
+            <div class="b3-col">
+              <div class="bc-rule"><span class="bc-rule-accent"></span><span class="bc-rule-rest"></span></div>
+              <h4>Networking &amp; Wi-Fi</h4>
+              <p>Cisco, HPE Aruba, Dell, Ubiquiti, TP-Link, D-Link, Ruijie</p>
+            </div>
+            <div class="b3-col">
+              <div class="bc-rule"><span class="bc-rule-accent"></span><span class="bc-rule-rest"></span></div>
+              <h4>Telephony &amp; AV</h4>
+              <p>3CX, Grandstream, Avaya, Mitel, Panasonic</p>
+            </div>
+            <div class="b3-col">
+              <div class="bc-rule"><span class="bc-rule-accent"></span><span class="bc-rule-rest"></span></div>
+              <h4>Cabling &amp; Fiber</h4>
+              <p>Belden, Corning, CommScope, 3M</p>
+            </div>
+            <div class="b3-col">
+              <div class="bc-rule"><span class="bc-rule-accent"></span><span class="bc-rule-rest"></span></div>
+              <h4>Passive Items</h4>
+              <p>Copper &amp; Fiber Patch Panels, Closures, Faceplates, Modules</p>
+            </div>
+            <div class="b3-col">
+              <div class="bc-rule"><span class="bc-rule-accent"></span><span class="bc-rule-rest"></span></div>
+              <h4>Batteries &amp; UPS</h4>
+              <p>Eaton, APC, Schneider Electric, CSPower, Vertiv</p>
+            </div>
+            <div class="b3-col">
+              <div class="bc-rule"><span class="bc-rule-accent"></span><span class="bc-rule-rest"></span></div>
+              <h4>CCTV &amp; Access Control</h4>
+              <p>Hikvision, Dahua, Axis Communications, Vanguard</p>
+            </div>
+            <div class="b3-col">
+              <div class="bc-rule"><span class="bc-rule-accent"></span><span class="bc-rule-rest"></span></div>
+              <h4>Firewalls &amp; Servers</h4>
+              <p>Fortinet, Palo Alto Networks, Cyberoam, HPE, Dell</p>
+            </div>
+            <div class="b3-col">
+              <div class="bc-rule"><span class="bc-rule-accent"></span><span class="bc-rule-rest"></span></div>
+              <h4>Software &amp; Licensing</h4>
+              <p>Microsoft Licenses, ERP, CRM, Antivirus, Customized Software</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -742,7 +929,7 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=20261226-2"></script>
+  <script src="app.js?v=20261226-3"></script>
 </body>
 
 </html>

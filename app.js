@@ -415,6 +415,44 @@ function initInteractions() {
     });
   }
 
+  // Option 2 interactive brand category tabs
+  const opt2 = document.getElementById('brandsOpt2');
+  if (opt2) {
+    const tabs = opt2.querySelectorAll('.b2-tab');
+    const tiles = opt2.querySelectorAll('.b2-tile');
+    const grid = document.getElementById('b2Grid');
+    const extras = document.getElementById('b2Extras');
+    const extraBoxes = opt2.querySelectorAll('.b2-extra-box');
+
+    tabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cat = btn.getAttribute('data-cat');
+        tabs.forEach((b) => b.classList.toggle('active', b === btn));
+
+        let visibleTiles = 0;
+        tiles.forEach((tile) => {
+          const cats = (tile.getAttribute('data-cats') || '').split(' ');
+          const show = cat === 'all' || cats.includes(cat);
+          tile.classList.toggle('hidden', !show);
+          if (show) visibleTiles++;
+        });
+        if (grid) grid.classList.toggle('hidden', visibleTiles === 0);
+
+        let visibleExtras = 0;
+        extraBoxes.forEach((box) => {
+          const key = box.getAttribute('data-extra');
+          const show = cat === 'all' || cat === key;
+          box.classList.toggle('hidden', !show);
+          if (show) visibleExtras++;
+        });
+        if (extras) {
+          extras.classList.toggle('hidden', visibleExtras === 0);
+          extras.classList.toggle('single', visibleExtras === 1);
+        }
+      });
+    });
+  }
+
   const copyEmailBtn = document.getElementById('copyEmailBtn');
   if (copyEmailBtn) {
     copyEmailBtn.addEventListener('click', async () => {
