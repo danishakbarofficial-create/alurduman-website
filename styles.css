@@ -839,35 +839,156 @@ textarea {
 }
 
 /* ==========================================================================
-   Section 3: Minimalist Architectural Brand Grid (7x2 Swiss Grid)
+   Section 3: Global Brands & Solutions Directory (Authentic Brand Logos)
    ========================================================================== */
-.brands-strip {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 1px;
-  background-color: var(--border-light);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-md);
-  overflow: hidden;
+.brands-directory {
+  background-color: var(--white);
+  border-top: 2px solid var(--navy-950);
+  border-bottom: 1.5px solid var(--navy-950);
+  box-shadow: var(--shadow-xs);
 }
 
-.brand-pill {
+.bd-head {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 24px;
+  padding: 13px 22px;
+  background-color: var(--surface-muted);
+  border-bottom: 1px solid var(--border-mid);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--navy-950);
+}
+
+[dir="rtl"] .bd-head {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.84rem;
+}
+
+.bd-row {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+  padding: 20px 22px;
+  background-color: var(--white);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.bd-row:last-child {
+  border-bottom: 0;
+}
+
+.bd-cat {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--navy-950);
+  line-height: 1.35;
+}
+
+.bd-logos {
   display: flex;
   align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 22px 12px;
-  background-color: var(--white);
-  font-size: 0.86rem;
-  font-weight: 700;
-  color: var(--ink-800);
-  letter-spacing: 0.01em;
-  transition: background-color 0.16s ease, color 0.16s ease;
+  flex-wrap: wrap;
+  gap: 18px 34px;
 }
 
-.brand-pill:hover {
-  background-color: var(--brand-blue-soft);
-  color: var(--brand-blue);
+.bd-logos-r1 {
+  gap: 18px 24px;
+}
+
+.bd-logos-wide {
+  gap: 18px 40px;
+}
+
+.bd-logos img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.bl-h18 { height: 18px; }
+.bl-h19 { height: 19px; }
+.bl-h21 { height: 21px; }
+.bl-h22 { height: 22px; }
+.bl-h23 { height: 23px; }
+.bl-h24 { height: 24px; }
+.bl-h25 { height: 25px; }
+.bl-h26 { height: 26px; }
+.bl-h30 { height: 30px; }
+.bl-h31 { height: 31px; }
+.bl-h32 { height: 32px; }
+.bl-h34 { height: 34px; }
+.bl-h36 { height: 36px; }
+
+.bl-ubiq {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--navy-950);
+  white-space: nowrap;
+}
+
+.bl-ubiq img {
+  height: 25px;
+  width: auto;
+}
+
+.bl-cyberoam {
+  display: inline-flex;
+  align-items: center;
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: #00529B;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.bl-cyberoam span {
+  color: #D9232E;
+}
+
+.bd-text-list {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 0;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--ink-800);
+}
+
+.bd-sep {
+  color: var(--border-mid);
+  margin-inline: 12px;
+  font-weight: 400;
+}
+
+.bl-ms {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 700;
+  color: var(--navy-950);
+}
+
+.bl-ms img {
+  height: 21px;
+  width: auto;
+}
+
+.brands-note {
+  margin: 18px auto 0;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--ink-600);
 }
 
 /* ==========================================================================
@@ -1591,8 +1712,11 @@ textarea.form-control {
     border-bottom: 0;
   }
 
-  .brands-strip {
-    grid-template-columns: repeat(4, 1fr);
+  .bd-head,
+  .bd-row {
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 18px;
+    padding: 16px 18px;
   }
 
   .footer-grid {
@@ -1630,8 +1754,33 @@ textarea.form-control {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .brands-strip {
-    grid-template-columns: repeat(2, 1fr);
+  .bd-head {
+    display: none;
+  }
+
+  .bd-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding: 18px 16px;
+  }
+
+  .bd-cat {
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--brand-blue);
+  }
+
+  [dir="rtl"] .bd-cat {
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 0.9rem;
+  }
+
+  .bd-logos,
+  .bd-logos-r1,
+  .bd-logos-wide {
+    gap: 16px 22px;
   }
 
   .footer-grid {
