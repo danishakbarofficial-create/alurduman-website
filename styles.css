@@ -940,6 +940,7 @@ textarea {
 .bl-h28 { height: 28px; }
 .bl-h32 { height: 32px; }
 .bl-h34 { height: 34px; }
+.bl-h36 { height: 36px; }
 .bl-h38 { height: 38px; }
 
 .bl-ubiq {
@@ -1079,11 +1080,11 @@ textarea {
 
 .b2-tab {
   position: relative;
-  padding: 10px 14px 12px;
+  padding: 10px 10px 12px;
   border: 0;
   background: transparent;
   color: var(--ink-600);
-  font-size: 0.84rem;
+  font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
   transition: color 0.16s ease;
