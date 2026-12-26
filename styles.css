@@ -839,97 +839,8 @@ textarea {
 }
 
 /* ==========================================================================
-   Section 3: 2-Column Architectural Brands & Solutions Cards (4x2 Grid)
+   Section 3: Interactive Category Filter Tabs + Symmetrical Logo Grid
    ========================================================================== */
-.brands-bento {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px;
-}
-
-.brand-card {
-  background-color: var(--white);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-md);
-  padding: 24px 28px 26px;
-  display: flex;
-  flex-direction: column;
-  transition: border-color 0.18s ease, box-shadow 0.18s ease;
-}
-
-.brand-card:hover {
-  border-color: var(--brand-blue);
-  box-shadow: var(--shadow-sm);
-}
-
-.bc-head {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  margin-bottom: 11px;
-}
-
-.bc-num {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--brand-blue);
-  letter-spacing: 0.04em;
-  flex-shrink: 0;
-}
-
-.bc-title {
-  margin: 0;
-  font-size: 1.04rem;
-  font-weight: 700;
-  color: var(--navy-950);
-  letter-spacing: -0.01em;
-}
-
-.bc-rule {
-  display: flex;
-  align-items: center;
-  margin-bottom: 20px;
-}
-
-.bc-rule-accent {
-  width: 34px;
-  height: 2px;
-  background-color: var(--brand-blue);
-  flex-shrink: 0;
-}
-
-.bc-rule-rest {
-  flex: 1;
-  height: 1px;
-  background-color: var(--border-light);
-}
-
-.bc-logos {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 18px 26px;
-  margin-block: auto;
-}
-
-.bc-logos-4 {
-  gap: 18px 26px;
-}
-
-.bc-logos-5 {
-  gap: 18px 20px;
-}
-
-.bc-logos img {
-  display: block;
-  width: auto;
-  max-width: 100%;
-  object-fit: contain;
-}
-
-.bl-h17 { height: 17px; }
-.bl-h18 { height: 18px; }
 .bl-h19 { height: 19px; }
 .bl-h20 { height: 20px; }
 .bl-h21 { height: 21px; }
@@ -940,7 +851,6 @@ textarea {
 .bl-h28 { height: 28px; }
 .bl-h32 { height: 32px; }
 .bl-h34 { height: 34px; }
-.bl-h36 { height: 36px; }
 .bl-h38 { height: 38px; }
 
 .bl-ubiq {
@@ -973,94 +883,6 @@ textarea {
   color: #D9232E;
 }
 
-.bc-checklist {
-  list-style: none;
-  margin: auto 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 11px 18px;
-}
-
-.bc-checklist li {
-  position: relative;
-  padding-inline-start: 16px;
-  font-size: 0.93rem;
-  font-weight: 600;
-  color: var(--ink-800);
-  line-height: 1.4;
-}
-
-.bc-checklist li::before {
-  content: "";
-  position: absolute;
-  inset-inline-start: 0;
-  top: 0.52em;
-  width: 6px;
-  height: 6px;
-  background-color: var(--brand-blue);
-}
-
-.bc-software {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  margin-block: auto;
-}
-
-.bc-ms-row {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  padding-bottom: 13px;
-  border-bottom: 1px solid var(--border-light);
-  font-size: 0.96rem;
-  font-weight: 700;
-  color: var(--navy-950);
-}
-
-.bc-ms-row img {
-  height: 22px;
-  width: auto;
-}
-
-.brands-note {
-  margin: 24px auto 0;
-  text-align: center;
-  font-size: 0.9rem;
-  color: var(--ink-600);
-}
-
-/* Temporary Preview Comparison Banners */
-.opt-divider {
-  height: 1px;
-  background-color: var(--border-mid);
-  margin: 56px 0 36px;
-}
-
-.opt-banner {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 18px;
-  font-size: 0.86rem;
-  font-weight: 700;
-  color: var(--navy-950);
-}
-
-.opt-banner span {
-  display: inline-block;
-  padding: 3px 10px;
-  background-color: var(--navy-950);
-  color: var(--white);
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  border-radius: 4px;
-}
-
-/* Option 2: Interactive Category Filter Tabs + Symmetrical Swiss Logo Grid */
 .brands-opt2 {
   background-color: var(--white);
   border: 1px solid var(--border-light);
@@ -1103,8 +925,8 @@ textarea {
 .b2-tab.active::after {
   content: "";
   position: absolute;
-  left: 10px;
-  right: 10px;
+  left: 8px;
+  right: 8px;
   bottom: -1px;
   height: 2.5px;
   background-color: var(--brand-blue);
@@ -1199,6 +1021,12 @@ textarea {
   margin-bottom: 5px;
 }
 
+[dir="rtl"] .b2-extra-label {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.86rem;
+}
+
 .b2-extra-items {
   font-size: 0.9rem;
   font-weight: 600;
@@ -1206,79 +1034,11 @@ textarea {
   line-height: 1.5;
 }
 
-/* Option 3: Smooth Infinite Marquee + 4-Column Architectural Summary */
-.brands-opt3 {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-}
-
-.b3-marquee {
-  position: relative;
-  overflow: hidden;
-  background-color: var(--white);
-  border-top: 2px solid var(--navy-950);
-  border-bottom: 1px solid var(--border-light);
-  padding: 28px 0;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
-}
-
-.b3-track {
-  display: flex;
-  width: max-content;
-  animation: b3Scroll 44s linear infinite;
-}
-
-.b3-marquee:hover .b3-track {
-  animation-play-state: paused;
-}
-
-.b3-set {
-  display: flex;
-  align-items: center;
-  gap: 52px;
-  padding-right: 52px;
-  flex-shrink: 0;
-}
-
-.b3-set img {
-  display: block;
-  width: auto;
-  object-fit: contain;
-}
-
-@keyframes b3Scroll {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
-.b3-summary {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 24px 26px;
-  background-color: var(--white);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-md);
-  padding: 26px 28px;
-}
-
-.b3-col .bc-rule {
-  margin-bottom: 10px;
-}
-
-.b3-col h4 {
-  margin: 0 0 6px;
-  font-size: 0.94rem;
-  font-weight: 700;
-  color: var(--navy-950);
-}
-
-.b3-col p {
-  margin: 0;
-  font-size: 0.85rem;
+.brands-note {
+  margin: 22px auto 0;
+  text-align: center;
+  font-size: 0.9rem;
   color: var(--ink-600);
-  line-height: 1.55;
 }
 
 /* ==========================================================================
@@ -2002,20 +1762,8 @@ textarea.form-control {
     border-bottom: 0;
   }
 
-  .brands-bento {
-    gap: 18px;
-  }
-
-  .brand-card {
-    padding: 20px 22px 22px;
-  }
-
   .b2-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .b3-summary {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .footer-grid {
@@ -2053,26 +1801,6 @@ textarea.form-control {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .brands-bento {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
-  }
-
-  .brand-card {
-    padding: 20px 18px 22px;
-  }
-
-  .bc-logos,
-  .bc-logos-4,
-  .bc-logos-5 {
-    gap: 16px 22px;
-  }
-
-  .bc-checklist {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 9px;
-  }
-
   .b2-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -2088,11 +1816,6 @@ textarea.form-control {
 
   .b2-extra-box:last-child {
     border-bottom: 0;
-  }
-
-  .b3-summary {
-    grid-template-columns: minmax(0, 1fr);
-    padding: 20px 18px;
   }
 
   .footer-grid {
