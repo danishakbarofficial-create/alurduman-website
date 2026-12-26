@@ -839,111 +839,128 @@ textarea {
 }
 
 /* ==========================================================================
-   Section 3: Global Brands & Solutions Directory (Authentic Brand Logos)
+   Section 3: 2-Column Architectural Brands & Solutions Cards (4x2 Grid)
    ========================================================================== */
-.brands-directory {
-  background-color: var(--white);
-  border-top: 2px solid var(--navy-950);
-  border-bottom: 1.5px solid var(--navy-950);
-  box-shadow: var(--shadow-xs);
-}
-
-.bd-head {
+.brands-bento {
   display: grid;
-  grid-template-columns: 240px minmax(0, 1fr);
-  gap: 24px;
-  padding: 13px 22px;
-  background-color: var(--surface-muted);
-  border-bottom: 1px solid var(--border-mid);
-  font-size: 0.75rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--navy-950);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
 }
 
-[dir="rtl"] .bd-head {
-  letter-spacing: 0;
-  text-transform: none;
-  font-size: 0.84rem;
-}
-
-.bd-row {
-  display: grid;
-  grid-template-columns: 240px minmax(0, 1fr);
-  gap: 24px;
-  align-items: center;
-  padding: 20px 22px;
+.brand-card {
   background-color: var(--white);
-  border-bottom: 1px solid var(--border-light);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 24px 28px 26px;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
-.bd-row:last-child {
-  border-bottom: 0;
+.brand-card:hover {
+  border-color: var(--brand-blue);
+  box-shadow: var(--shadow-sm);
 }
 
-.bd-cat {
-  font-size: 0.94rem;
+.bc-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 11px;
+}
+
+.bc-num {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--brand-blue);
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+
+.bc-title {
+  margin: 0;
+  font-size: 1.04rem;
   font-weight: 700;
   color: var(--navy-950);
-  line-height: 1.35;
+  letter-spacing: -0.01em;
 }
 
-.bd-logos {
+.bc-rule {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.bc-rule-accent {
+  width: 34px;
+  height: 2px;
+  background-color: var(--brand-blue);
+  flex-shrink: 0;
+}
+
+.bc-rule-rest {
+  flex: 1;
+  height: 1px;
+  background-color: var(--border-light);
+}
+
+.bc-logos {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 18px 34px;
+  gap: 18px 26px;
+  margin-block: auto;
 }
 
-.bd-logos-r1 {
-  gap: 18px 24px;
+.bc-logos-4 {
+  gap: 18px 26px;
 }
 
-.bd-logos-wide {
-  gap: 18px 40px;
+.bc-logos-5 {
+  gap: 18px 20px;
 }
 
-.bd-logos img {
+.bc-logos img {
   display: block;
   width: auto;
   max-width: 100%;
   object-fit: contain;
 }
 
+.bl-h17 { height: 17px; }
 .bl-h18 { height: 18px; }
 .bl-h19 { height: 19px; }
+.bl-h20 { height: 20px; }
 .bl-h21 { height: 21px; }
 .bl-h22 { height: 22px; }
 .bl-h23 { height: 23px; }
 .bl-h24 { height: 24px; }
-.bl-h25 { height: 25px; }
 .bl-h26 { height: 26px; }
-.bl-h30 { height: 30px; }
-.bl-h31 { height: 31px; }
+.bl-h28 { height: 28px; }
 .bl-h32 { height: 32px; }
 .bl-h34 { height: 34px; }
-.bl-h36 { height: 36px; }
+.bl-h38 { height: 38px; }
 
 .bl-ubiq {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.96rem;
+  font-size: 0.98rem;
   font-weight: 700;
   color: var(--navy-950);
   white-space: nowrap;
 }
 
 .bl-ubiq img {
-  height: 25px;
+  height: 24px;
   width: auto;
 }
 
 .bl-cyberoam {
   display: inline-flex;
   align-items: center;
-  font-size: 1.12rem;
+  font-size: 1.16rem;
   font-weight: 800;
   color: #00529B;
   letter-spacing: 0.01em;
@@ -955,37 +972,59 @@ textarea {
   color: #D9232E;
 }
 
-.bd-text-list {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px 0;
-  font-size: 0.94rem;
+.bc-checklist {
+  list-style: none;
+  margin: auto 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px 18px;
+}
+
+.bc-checklist li {
+  position: relative;
+  padding-inline-start: 16px;
+  font-size: 0.93rem;
   font-weight: 600;
   color: var(--ink-800);
+  line-height: 1.4;
 }
 
-.bd-sep {
-  color: var(--border-mid);
-  margin-inline: 12px;
-  font-weight: 400;
+.bc-checklist li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.52em;
+  width: 6px;
+  height: 6px;
+  background-color: var(--brand-blue);
 }
 
-.bl-ms {
+.bc-software {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-block: auto;
+}
+
+.bc-ms-row {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 9px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid var(--border-light);
+  font-size: 0.96rem;
   font-weight: 700;
   color: var(--navy-950);
 }
 
-.bl-ms img {
-  height: 21px;
+.bc-ms-row img {
+  height: 22px;
   width: auto;
 }
 
 .brands-note {
-  margin: 18px auto 0;
+  margin: 24px auto 0;
   text-align: center;
   font-size: 0.9rem;
   color: var(--ink-600);
@@ -1712,11 +1751,12 @@ textarea.form-control {
     border-bottom: 0;
   }
 
-  .bd-head,
-  .bd-row {
-    grid-template-columns: 200px minmax(0, 1fr);
+  .brands-bento {
     gap: 18px;
-    padding: 16px 18px;
+  }
+
+  .brand-card {
+    padding: 20px 22px 22px;
   }
 
   .footer-grid {
@@ -1754,33 +1794,24 @@ textarea.form-control {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .bd-head {
-    display: none;
-  }
-
-  .bd-row {
+  .brands-bento {
     grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
-    padding: 18px 16px;
+    gap: 16px;
   }
 
-  .bd-cat {
-    font-size: 0.82rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--brand-blue);
+  .brand-card {
+    padding: 20px 18px 22px;
   }
 
-  [dir="rtl"] .bd-cat {
-    text-transform: none;
-    letter-spacing: 0;
-    font-size: 0.9rem;
-  }
-
-  .bd-logos,
-  .bd-logos-r1,
-  .bd-logos-wide {
+  .bc-logos,
+  .bc-logos-4,
+  .bc-logos-5 {
     gap: 16px 22px;
+  }
+
+  .bc-checklist {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
   }
 
   .footer-grid {
